@@ -73,6 +73,12 @@ extern volatile uint32_t pio_cycles_write;
 extern volatile uint32_t pio_cycles_io;
 extern volatile uint32_t pio_cycles_refresh;
 
+// Bus settle delays in microseconds (overridable from Z80NEO.INI).
+extern uint32_t bus_data_settle_us;
+extern uint32_t bus_addr_lo_settle_us;
+extern uint32_t bus_addr_hi_settle_us;
+extern uint32_t bus_io_settle_us;
+
 // Bus diagnostics (shown on the display, useful when tuning the bus timing).
 extern volatile uint32_t diag_mem_timeouts;
 extern volatile uint32_t diag_io_timeouts;

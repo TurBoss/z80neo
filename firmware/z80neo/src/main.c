@@ -26,6 +26,8 @@
 #include <hardware/uart.h>
 #include <hardware/vreg.h>
 #include <hardware/psram.h>
+#include <hardware/watchdog.h>
+#include <hardware/structs/watchdog.h>
 
 // This firmware drives GPIO30-47 (RP2350B / BB48).  Building for the RP2350A
 // (e.g. PICO_BOARD=pico2) caps NUM_BANK0_GPIOS at 30 and silently disables
@@ -55,37 +57,42 @@
 #include "memory.h"
 #include "midi.h"
 #include "i2c_ee.h"
-#include "spi_vdp.h"
 #include "z80bus_pio.h"
 
-float CPU_SPEED = 128000.0f;   // Z80 clock (PIO generator on GPIO32); INI may override
-float CPU_DUTY  = 0.50f;       // Z80 clock HIGH-time fraction (0.05..0.95)
+#ifndef SD_DIAG
+#define SD_DIAG 1
+#endif
 
-// Boot log: write to UART0 and mirror the same bytes to the NullVDP, blocking
-// until they are sent, so the whole boot log appears on the VDP from the start.
+#ifndef Z80_CLOCK_HZ
+#define Z80_CLOCK_HZ 3500000.0f
+#endif
+float CPU_SPEED = Z80_CLOCK_HZ; // Z80 clock (PIO generator on GPIO32)
+float CPU_DUTY  = 0.50f;        // Z80 clock HIGH-time fraction (0.05..0.95)
+
+// Boot log: write the banner / boot diagnostics to the console UART.
 static void boot_log(const char *s) {
-    while (*s) {
-        uint8_t c = (uint8_t)*s++;
-        uart_putc(UART_ID, c);
-        vdp_console_tx(c);
-    }
-    vdp_console_flush();
+    while (*s)
+        uart_putc(UART_ID, *s++);
 }
 
 // Print the configured Z80 clock to the boot log (MHz + Hz).
+static float clock_actual_hz;   /* what the generator really produces */
+static uint32_t clock_prime_word;
+static uint32_t clock_prog_off;
+
 static void log_cpu_clock(void) {
-    uint32_t hz = (uint32_t)(CPU_SPEED + 0.5f);
-    char b[80];
-    snprintf(b, sizeof(b), "Z80 clock: %lu.%03lu MHz (%lu Hz, %lu%% duty)\r\n",
-             (unsigned long)(hz / 1000000u),
-             (unsigned long)((hz % 1000000u) / 1000u),
-             (unsigned long)hz,
+    uint32_t want = (uint32_t)(CPU_SPEED + 0.5f);
+    uint32_t got  = (uint32_t)(clock_actual_hz + 0.5f);
+    char b[96];
+    snprintf(b, sizeof(b),
+             "Z80 clock: %lu Hz requested, %lu Hz actual (%lu%% duty)\r\n",
+             (unsigned long)want, (unsigned long)got,
              (unsigned long)(CPU_DUTY * 100.0f + 0.5f));
     boot_log(b);
 }
 
 // Z80 clock SM state, kept at file scope so the generator can be re-applied
-// after Z80NEO.INI is parsed (Z80_KHZ / Z80_DUTY) without a rebuild.
+// while the Z80 is held in reset.
 static PIO  clock_pio   = pio1;
 static uint clock_sm    = 2;
 static uint clock_off   = 0;
@@ -108,8 +115,51 @@ static void z80_clock_apply(void) {
         clock_off = pio_add_program(clock_pio, &z80clock_program);
         clock_ready = true;
     }
-    z80clock_program_init(clock_pio, clock_sm, clock_off, CPU_SPEED, CPU_DUTY, GPIO_PWM_SIG);
+    clock_prog_off = clock_off;
+    z80clock_program_init(clock_pio, clock_sm, clock_off, CPU_SPEED, CPU_DUTY,
+                          GPIO_PWM_SIG, &clock_actual_hz, &clock_prime_word);
     log_cpu_clock();
+}
+
+// Runtime CPU clock selection.  The Z80 selects a code by writing port 0xAC;
+// the change is applied from the I/O handler while the Z80 is held in WAIT,
+// so the clock can stop/reconfigure safely between bus cycles.
+static const uint32_t z80_speed_codes[] = {
+    128000, 192000, 256000, 384000, 512000, 576000, 640000,
+    768000, 896000, 1000000, 1152000, 1500000, 2000000,
+    2500000, 3000000, 3500000, 4000000,
+};
+#define Z80_SPEED_CODE_COUNT (sizeof(z80_speed_codes) / sizeof(z80_speed_codes[0]))
+static uint8_t z80_speed_code = 15; // 3.5 MHz
+
+void z80_clock_set_code(uint8_t code) {
+    if (code >= Z80_SPEED_CODE_COUNT)
+        code = Z80_SPEED_CODE_COUNT - 1;
+    z80_speed_code = code;
+    uint32_t hz = z80_speed_codes[code];
+    if ((uint32_t)(CPU_SPEED + 0.5f) == hz)
+        return;
+    CPU_SPEED = (float)hz;
+    z80_clock_apply();
+}
+
+uint8_t z80_clock_get_code(void) {
+    return z80_speed_code;
+}
+
+// The clock SM runs a priming `pull` once, then loops.  If it is re-initialised
+// (a stray OUT to 0xAC re-applies the generator) or the SM is restarted, its PC
+// returns to that `pull` and, with an empty FIFO, the Z80 clock stops dead —
+// the CPU then makes no bus cycles at all and the machine looks hung.  Re-send
+// the counts whenever the SM is parked there.
+static void z80_clock_health(void) {
+    if (!clock_ready)
+        return;
+    if (clock_pio->sm[clock_sm].addr != (uint32_t)clock_prog_off)
+        return;
+    if (!pio_sm_is_tx_fifo_empty(clock_pio, clock_sm))
+        return;
+    pio_sm_put(clock_pio, clock_sm, clock_prime_word);
 }
 
 // ===========================================================================
@@ -129,8 +179,41 @@ void enable_fpu(void) {
     __asm__ volatile("dsb\nisb" ::: "memory");
 }
 
+// ---------------------------------------------------------------------------
+// Main-stack high-water instrumentation.
+//
+// The core-0 stack is capped at PICO_STACK_SIZE (4 KB) by the SCRATCH_Y region
+// while the Z80 bus handler can reach deep FatFS/SPI paths, so a stack overflow
+// is a prime suspect for the "core 0 derails into ram[]" bug.  Paint the unused
+// stack once at boot and scan for the deepest untouched word to measure actual
+// peak usage (read `diag_stack_hwm` over SWD / the boot log).
+// ---------------------------------------------------------------------------
+extern char __StackBottom;
+extern char __StackTop;
+volatile uint32_t diag_stack_hwm = 0;
+
+#define STACK_PAINT_WORD 0xC0C0C0C0u
+
+static void stack_paint(void) {
+    uint32_t sp;
+    __asm__ volatile("mov %0, sp" : "=r"(sp));
+    uint32_t *p   = (uint32_t *)(uintptr_t)&__StackBottom;
+    uint32_t *end = (uint32_t *)(uintptr_t)(sp & ~3u) - 8; // keep 32 B live
+    while (p < end)
+        *p++ = STACK_PAINT_WORD;
+}
+
+static uint32_t stack_used(void) {
+    const uint32_t *p   = (const uint32_t *)(uintptr_t)&__StackBottom;
+    const uint32_t *top = (const uint32_t *)(uintptr_t)&__StackTop;
+    while (p < top && *p == STACK_PAINT_WORD)
+        p++;
+    return (uint32_t)((uintptr_t)top - (uintptr_t)p);
+}
+
 int main(void) {
     enable_fpu();
+    stack_paint();
 
     // UART
     uart_init(UART_ID, BAUD_RATE);
@@ -170,33 +253,33 @@ int main(void) {
 
     // Second UART (SIO channel B, Z80 ports 0x90/0x91) on GPIO38/39.
     uart1_init();
-    spi_vdp_init();
 
     uart_status_handler();
 
-    // Wipe any output left by the previous program/OS on the VDP / sdl_client
-    // and force its console back to text mode before the banner.
+    // Wipe any output left by the previous program/OS on the console and force
+    // it back to text mode before the banner.
     boot_console_reset();
 
-    boot_log("\r\n");
-
-    // Boot banner
-    boot_log("\r\n");
-//    boot_log("          @@@@   @@@@                             \r\n");
-//    boot_log("         @    @ @   @@                            \r\n");
-//    boot_log("  @@@@@@ @    @ @  @ @ @@@@@@@   @@@@@   @@@@@@   \r\n");
-//    boot_log("     @@   @@@@  @ @  @  @@   @@ @@   @@ @@    @@  \r\n");
-//    boot_log("    @@   @    @ @@   @  @@   @@ @@@@@@@ @@    @@  \r\n");
-//    boot_log("   @@    @    @ @    @  @@   @@ @@      @@    @@  \r\n");
-//    boot_log("  @@@@@@  @@@@   @@@@  @@@   @@  @@@@@@  @@@@@@   \r\n");
-//    boot_log("                                                  \r\n");
-
+    // Boot logo (ASCII art) and banner, printed on the console UART.
+    boot_logo_show();
     boot_log("\r\nz80neo - TurBoss 2026\r\n");
 
-    // Graphical boot logo on the VDP / sdl_client (the ESC g bitmap protocol),
-    // drawn on every boot before the SD is read and cleared back to text before
-    // the Z80 / OS starts, so it is the first thing on screen.
-    boot_logo_show();
+    // Report any recovered ARM hard faults (isr_hardfault reboots the Pico and
+    // leaves the count + faulting PC/LR/CFSR in the watchdog scratch).  A
+    // rising count across boots means the firmware is crashing and recovering.
+    if (watchdog_caused_reboot())
+        boot_log("Reset cause: watchdog (main loop stalled)\r\n");
+
+    if (watchdog_hw->scratch[0]) {
+        char fault_buf[96];
+        snprintf(fault_buf, sizeof(fault_buf),
+                 "Recovered ARM faults: %lu (last pc=%08lx lr=%08lx cfsr=%08lx)\r\n",
+                 (unsigned long)watchdog_hw->scratch[0],
+                 (unsigned long)watchdog_hw->scratch[1],
+                 (unsigned long)watchdog_hw->scratch[2],
+                 (unsigned long)watchdog_hw->scratch[3]);
+        boot_log(fault_buf);
+    }
 
     boot_log("\r\n");
     boot_log("Boot init\r\n");
@@ -285,6 +368,40 @@ int main(void) {
 
     sd_read_init();
 
+#if SD_DIAG
+    // Temporary: measure the SD/FatFS read path in microseconds.
+    {
+        FIL f;
+        UINT br = 0;
+        uint8_t b[512];
+        char m[112];
+        uint64_t t_open = 0, t_seq = 0, t_rnd = 0;
+
+        FATFS sdfs;
+        (void)f_mount(&sdfs, "0:", 1);
+        if (f_open(&f, "CPMDISK0.IMG", FA_READ) == FR_OK) {
+            uint64_t t0 = time_us_64();
+            for (int i = 0; i < 8; i++)
+                f_read(&f, b, 512, &br);
+            t_seq = (time_us_64() - t0) / 8;
+            t0 = time_us_64();
+            for (int i = 0; i < 8; i++) {
+                f_lseek(&f, (FSIZE_t)(8192 + i * 4096));
+                f_read(&f, b, 512, &br);
+            }
+            t_rnd = (time_us_64() - t0) / 8;
+            f_close(&f);
+            snprintf(m, sizeof m,
+                     "SD diag: seq512=%luus lseek+512=%luus (x8)\r\n",
+                     (unsigned long)t_seq, (unsigned long)t_rnd);
+            boot_log(m);
+        } else {
+            boot_log("SD diag: open CPMDISK0.IMG failed\r\n");
+        }
+        (void)t_open;
+    }
+#endif
+
     // Apply the console baud rate read from Z80NEO.INI.  Everything printed up
     // to here (boot log/banner) is at the BAUD_RATE default; the Z80/CP/M
     // console runs at UART_BAUD from this point on.
@@ -298,9 +415,7 @@ int main(void) {
     // here; the native uart1term and CP/M both use this line afterwards.
     uart1_configure(UART1_BAUD, UART1_DATA_BITS, UART1_STOP_BITS, UART1_PARITY);
 
-    // Apply the Z80 clock read from Z80NEO.INI (Z80_KHZ / Z80_DUTY).  The clock
-    // ran at the compile-time default until here; the Z80 is still held in reset
-    // so re-configuring the generator now is safe.
+    // Re-apply the firmware-selected Z80 clock while the Z80 is held in reset.
     z80_clock_apply();
 
     clear_screen();
@@ -343,8 +458,11 @@ int main(void) {
 
      	if (fuzix_mode) {
     	    boot_log(fuzix_disk_init()
-    	                      ? "Fuzix disk: FUZIX.IMG mounted\r\n"
-    	                      : "Fuzix disk: FUZIX.IMG not found\r\n");
+    	                      ? (fuzix_flash_mode
+    	                             ? "Fuzix disk: PSRAM root from flash\r\n"
+    	                             : (fuzix_raw_mode ? "Fuzix disk: raw SD mounted\r\n"
+    	                                               : "Fuzix disk: FUZIX.IMG mounted\r\n"))
+    	                      : "Fuzix disk: not found\r\n");
     	} else if (cpm_disk_init()) {
     	    char cpm_msg[48];
     	    snprintf(cpm_msg, sizeof(cpm_msg), "CP/M disk: %u drive(s) mounted\r\n",
@@ -475,62 +593,6 @@ int main(void) {
     boot_log("\r\nSystem UP!\a\r\n");
     sleep_ms(10);
 
-    // SPI (NullVDP) status — printed here so it lands at the end of the boot log
-    // instead of scrolling away under the banner/logo.
-    {
-        char vdpmsg[112];
-        snprintf(vdpmsg, sizeof vdpmsg,
-                 "VDP SPI: SCK=GPIO%d MOSI=GPIO%d MISO=GPIO%d CS=GPIO%d\r\n",
-                 VDP_SPI_SCK_PIN, VDP_SPI_MOSI_PIN, VDP_SPI_MISO_PIN, VDP_SPI_CS_PIN);
-        boot_log(vdpmsg);
-
-        snprintf(vdpmsg, sizeof vdpmsg,
-                 "VDP SPI probe: raw=0x%08X id=0x%02X status=0x%02X "
-                 "(present=%u txrdy=%u rxavail=%u rxovf=%u)\r\n",
-                  (unsigned)vdp_id_raw, (unsigned)((vdp_id_raw >> 8) & 0xFF),
-                 (unsigned)vdp_status,
-                 (unsigned)((vdp_status >> 7) & 1), (unsigned)(vdp_status & 1),
-                 (unsigned)((vdp_status >> 1) & 1), (unsigned)((vdp_status >> 2) & 1));
-        boot_log(vdpmsg);
-
-        snprintf(vdpmsg, sizeof vdpmsg,
-                 "VDP SPI link: enabled=%u miso=pu%u/pd%u follow=%u (0=none 1=CS 2=SCK 3=MOSI)\r\n",
-                 (unsigned)vdp_enabled, (unsigned)vdp_miso_pu,
-                 (unsigned)vdp_miso_pd, (unsigned)vdp_miso_follows);
-        boot_log(vdpmsg);
-
-        // Repeat the framed ID poll for a second diagnostic read.
-        {
-            uint32_t slow = vdp_probe_slow();
-            snprintf(vdpmsg, sizeof vdpmsg,
-                     "VDP SPI repeat poll: raw=0x%08X rx=0x%02X\r\n",
-                     (unsigned)slow, (unsigned)((slow >> 8) & 0xFF));
-            boot_log(vdpmsg);
-        }
-
-        // If the link is down, sweep all four SPI pins (works with the
-        // `make ident-program` bitstream loaded) to map the wiring.
-        if (!vdp_enabled) {
-            static const uint32_t idpins[4] = {
-                VDP_SPI_MISO_PIN, VDP_SPI_MOSI_PIN, VDP_SPI_SCK_PIN, VDP_SPI_CS_PIN
-            };
-            static const char *idname[4] = { "MISO", "MOSI", "SCK", "CS" };
-            boot_log("VDP SPI ident (edges/2s):");
-            for (int i = 0; i < 4; i++) {
-                uint32_t e = vdp_probe_pin_edges(idpins[i]);
-                const char *ball = (e == 0)   ? "static"
-                                 : (e <= 2)   ? "N6"
-                                 : (e <= 4)   ? "A11"
-                                 : (e <= 9)   ? "B11"
-                                 :              "D11";
-                snprintf(vdpmsg, sizeof vdpmsg, " %s=GPIO%u:%u(%s)",
-                         idname[i], (unsigned)idpins[i], (unsigned)e, ball);
-                boot_log(vdpmsg);
-            }
-            boot_log("  [N6=SCK A11=MOSI B11=MISO D11=CS]\r\n");
-        }
-    }
-
     z80bus_pio_init((uint32_t)(CPU_SPEED / 1000.0f));
     // PIO SMs start with WAIT released (SET PINS, 1).
     // They will assert WAIT as soon as Z80 starts its first bus cycle.
@@ -541,8 +603,18 @@ int main(void) {
     reset_release();
     system_up = true;
 
+    // Backstop watchdog: the Z80 is stalled on WAIT for every bus cycle the ARM
+    // services, so any firmware hang (a blocked SPI reply, a lost lock, …)
+    // would freeze the Z80 until a manual reset.  Kick it every loop iteration
+    // so a live loop never trips it; pause-on-debug keeps SWD from doing so.
+    watchdog_enable(5000, 1);
+
     uint32_t fuzix_last_tick = time_us_32();
+    uint32_t z80_idle_since_ms = 0;
+    uint32_t stack_probe_tick = 0;
+    uint8_t tx_burst;
     while (true) {
+        watchdog_update();
         // Fuzix clock.  The Z80 is slow (stalled on every bus cycle), and a
         // full timer interrupt costs tens of ms, so tick slowly (10 Hz) to
         // leave the kernel useful time between interrupts.
@@ -558,24 +630,52 @@ int main(void) {
             pio_sm_set_enabled(clock_pio, clock_sm, false);
             reset_hold(); gpio_put(LED_PIN, 1);
             confirmed = true;
-            while (disabled) {};
+            while (disabled) { watchdog_update(); };
             pio_sm_set_enabled(clock_pio, clock_sm, true);
             gpio_put(LED_PIN, 0); reset_release();
             z80bus_pio_resume();
         }
-        z80bus_pio_poll();
+        z80_clock_health();
+        if (z80bus_pio_poll())
+            z80_idle_since_ms = 0;
+        else if (system_up && !disabled) {
+            uint32_t now = time_us_32() / 1000u;
+            if (z80_idle_since_ms == 0)
+                z80_idle_since_ms = now ? now : 1;
+            else if ((uint32_t)(now - z80_idle_since_ms) > 3000u) {
+                // The Z80 has stopped issuing bus cycles: a HALT (CP/M has no
+                // interrupt source), a wedged WAIT, or a stray RESET.  Pulse
+                // its RESET line so the machine recovers without a power cycle.
+                boot_log("Z80 idle >3 s: pulsing reset\r\n");
+                reset_hold();
+                sleep_ms(5);
+                reset_release();
+                z80_idle_since_ms = 0;
+            }
+        }
+        fuzix_disk_tick();
+        // Track the main-stack high-water mark occasionally (the scan walks up
+        // to 1 KB of words, so run it rarely to avoid perturbing bus timing).
+        if ((++stack_probe_tick & 0xFFFFu) == 0) {
+            uint32_t used = stack_used();
+            if (used > diag_stack_hwm)
+                diag_stack_hwm = used;
+        }
         // Timing-trace dump/reset requested from gdb.
         if (z80bus_diag_reset) { z80bus_diag_reset = false; z80bus_pio_diag_reset(); }
         if (z80bus_diag_dump)  { z80bus_diag_dump = false;  z80bus_pio_dump(); }
-        // Flush 1 UART byte per poll
-        if (tx_count > 0 && uart_is_writable(UART_ID) && vdp_console_ready()) {
+        // Drain a burst per poll.  One byte per main-loop pass is far too slow
+        // while the Z80 is hammering the console ports (the kernel copyright
+        // banner crawls); the UART FIFO provides the backpressure.
+        for (tx_burst = 0; tx_burst < 64 && tx_count > 0 &&
+                           uart_is_writable(UART_ID);
+             tx_burst++) {
             echo_track_tx(tx_buffer[tx_tail]);
             uart_putc(UART_ID, tx_buffer[tx_tail]);
-            vdp_console_tx(tx_buffer[tx_tail]);   // mirror the console to the NullVDP
             tx_tail = (tx_tail + 1) % UART_TX_BUF_SIZE;
             tx_count--;
-            serial_status_1 = (tx_count < UART_TX_BUF_SIZE) ? (serial_status_1 | 0x02) : (serial_status_1 & ~0x02);
         }
+        serial_status_1 = (tx_count < UART_TX_BUF_SIZE) ? (serial_status_1 | 0x02) : (serial_status_1 & ~0x02);
         // Poll UART RX into the software buffer.  Do NOT drop bytes while TX is
         // in flight: the CCP echoes every typed character, and discarding RX
         // during that echo throws away the user's next character (fast typing /
@@ -584,11 +684,5 @@ int main(void) {
 
         // Second UART: flush TX and drain RX (Z80 ports 0x90/0x91).
         uart1_poll();
-
-        // NullVDP SPI link: mirror console output, pick up keyboard input.
-        spi_vdp_poll();
-
-        // MIDI channel monitor: repaint changed rows at a throttled rate.
-        midi_panel_poll();
     }
 }

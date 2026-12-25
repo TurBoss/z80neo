@@ -16,6 +16,11 @@
 #include "ssd1306_font.h"
 #include "ssd1306_i2c.h"
 
+// Counts text draws that were rejected because they would have written outside
+// the framebuffer (negative origin, or a glyph index outside the font table).
+// Read over SWD while hunting the core-0 derail.
+volatile uint32_t diag_ui_oob = 0;
+
 
 #define PICO_I2C_INSTANCE i2c1
 
@@ -270,14 +275,30 @@ void WriteChar(uint8_t *display_buf, int16_t x, int16_t y, uint8_t ch) {
     if (reversed[0] == 0) 
         FillReversedCache();
 
+    // A negative x/y would index the framebuffer BEFORE its start and corrupt
+    // the globals that live in front of `buf32` (e.g. the screen[] pointer
+    // table) — count it instead of doing a wild write.
+    if (x < 0 || y < 0) {
+        diag_ui_oob++;
+        return;
+    }
+
+    // Cull out any glyph that starts off the right/bottom edge (normal for a
+    // string longer than the screen).
     if (x > SSD1306_WIDTH - 8 || y > SSD1306_HEIGHT - 8)
         return;
 
     // For the moment, only write on Y row boundaries (every 8 vertical pixels)
     y = y/8;
 
-    ch = toupper(ch);
+    ch = (uint8_t)toupper(ch);
     int idx = GetFontIndex(ch);
+    // GetFontIndex returns ch-32; a control char (<32) or a glyph past the
+    // font table would read out of `reversed[]`.
+    if (idx < 0 || idx >= (int)(sizeof(font) / 8)) {
+        diag_ui_oob++;
+        return;
+    }
     int fb_idx = y * 128 + x;
 
     for (int i=0;i<8;i++) {
@@ -286,6 +307,11 @@ void WriteChar(uint8_t *display_buf, int16_t x, int16_t y, uint8_t ch) {
 }
 
 void WriteString(uint8_t *display_buf, int16_t x, int16_t y, char *str) {
+    // A negative origin is a bug, not an off-screen cull.
+    if (x < 0 || y < 0) {
+        diag_ui_oob++;
+        return;
+    }
     // Cull out any string off the screen
     if (x > SSD1306_WIDTH - 8 || y > SSD1306_HEIGHT - 8)
         return;

@@ -24,6 +24,8 @@ Z80 emulator used to debug the CP/M boot image.
 | `firmware/z80neo/include/` | Firmware headers |
 | `firmware/z80neo/libs/pico_fatfs/` | Git submodule (SD/FatFS driver) |
 | `software/` | Z80 side: CP/M 2.2 (`software/cpm/z80neo`), Fuzix (`software/Fuzix`, FCC-built banked kernel), OS (Zeal), `cpm/Collection/CPM_DISKS` (software library), assembler tests (gitignored) |
+| `software/cpm/rad/` | RADIANT: text-mode form designer + generated `.COM` runtime for CP/M (`RAD.COM`, `RADRT.BIN`) |
+| `software/Fuzix/FUZIX/Applications/rad/` | RADIANT native Fuzix port: designer + native runtime (`rad`, `RADRT.FUZIX`), no CP/M |
 | `sdcard/` | SD-card payload: `Z80NEO.INI`, `cpmz80neo.hex`, `CPMDISK0..14.IMG`, test `.hex` files |
 | `tools/` | Python helpers (hex combine, image converters, Z80 boot simulator, `pack_cpm_collection.py`, `install_cpm_disks.py`) + `TBCPMTools/` (PySide6 CP/M disk GUI) |
 | `hardware/` | KiCad schematic/PCB |
@@ -69,8 +71,9 @@ cd firmware
 ```
 
 There is **no unit-test framework**. Verify changes by building, flashing, and
-watching UART0 (115200 8N1) plus the OLED. `tools/z80_boot_sim.py` is the only
-offline test harness.
+watching UART0 (1152000 8N1) plus the OLED. Offline checks include
+`tools/z80_boot_sim.py` and `tools/test_midi_ui.c` (build instructions in the
+MIDI player's README).
 
 ### Full pipeline (firmware + OS + SD deploy)
 
@@ -162,8 +165,13 @@ with the same target. It plays channel messages out UART1 (`0x90`) at 31250 8N1
 card as a tree — directories are listed with a trailing `/`, a number opens a
 file or descends, `..` goes up, pages of 20; `a`/`A` play all in the directory
 (once/loop) and `r`/`R` play them in random order (once/loop), both recursing
-depth-first through subdirectories (random shuffles each directory). `DIR_RESET`
-scans whatever directory path is in the name buffer.
+depth-first through subdirectories (random shuffles each directory), and
+`*<num>`/`*<name>` loops a single entry. Play-all only opens `.mid`/`.midi`
+files (a name chosen directly is opened as given). During playback `q`/`ESC`
+stops and `n` skips to the next file. The browser, directory walk, RNG and
+replay front end are shared with `MIDI.COM` in `midi_browser.c` (the console is
+abstracted behind `mb_con_putc`/`mb_con_get`). `DIR_RESET` scans whatever
+directory path is in the name buffer.
 The Z80 cannot afford to parse SMF itself (an on-Z80 C parser cost 100–230 ms
 per event, ~15x slow), so the **firmware parses**: `src/midi.c` opens the file
 with `FILE_OPEN_MIDI` (command 8 on port `0xA0`), merges all `MTrk` by absolute
@@ -179,29 +187,35 @@ drift, and the delay loop needs no recalibration). A gap longer than the 16-bit
 millisecond field is split into delay-only records so bytes are never sent
 early. Optional trims `MIDI_GROUP_X10` / `MIDI_BYTE_X10` (tenths of a ms,
 subtracted from the delay) remain for deliberate bias and default to `0`. The
-delay loop is calibrated for the ~128 kHz `CPU_SPEED` *including* the ~9.6 µs
-per-access bus service (`ld de,2`). The program is ~5.4 KB. See its `README.md`.
+delay loop is calibrated for the current 576 kHz (`ld de,9`, *including* the
+~9.6 µs per-access bus service); retune it if `CPU_SPEED` or the bus settle
+times change. See its `README.md`.
 
-While a MIDI file is open the **firmware clears the console and draws a
-full-screen MIDI monitor** (`midi.c`, absolute VT102 cursor positioning): a
-header with the file name, elapsed/total time, tempo (BPM) and track count, then
-16 channel rows showing the current note, velocity bar, General MIDI instrument
-name, volume and pan. The total time is pre-scanned at open, but only when the
-whole file is in PSRAM (a streaming SD scan would stall the open for seconds).
-The Z80 never parses or draws for it — the firmware already sees every message
-as it builds records — so playback timing is untouched; a row is repainted only
-when its state changes, throttled to `MIDI_PANEL_ROWS_PER_TICK` rows per
-`MIDI_PANEL_INTERVAL_US`, and the header only when the elapsed second or tempo
-changes. Events are applied at the record's due time (not when built), so the
-monitor never runs ahead of the music, and the clock starts at the first due
-record so a long opening gap is not counted. `Z80NEO.INI` `MIDI_PANEL=0`
-disables it (raw, non-VT102 terminals). Both players get it automatically since
-it lives in the shared firmware.
+The bare-metal `software/z80neo/midiplayer/` player draws the same playback
+dashboard as `MIDI.COM`: its Makefile compiles with `-DMIDI_UI` and
+`-Ca-DMIDI_UI`, so the replay hook is enabled and `midi_ui.c` is linked (the
+image is ~12 KB). The `midi.c` rework, the `midi_play` replay loop, the shared
+browser (`midi_browser.c`) and the dashboard live here.
 
 `software/cpm/midiplayer/` is the CP/M 2.2 twin (`MIDI.COM`, built with
-`+cpm`); it shares the replay loop `software/z80neo/midiplayer/midi_delay.asm`
-and talks to the same firmware ports, but drives the console through BDOS and
-uses the shared `FILE_OPEN_MIDI` path. Because the file API and the CP/M disk
+`+cpm`); it shares the replay loop (`midi_delay.asm`) and the browser
+(`midi_browser.c`), and links the dashboard `midi_ui.c` from this directory. Its
+build compiles with `-DMIDI_UI` (dashboard C) and `-Ca-DMIDI_UI` (`-DMIDI_UI` to
+the assembler), which enables the per-record hook: the loop copies each record's
+raw bytes into `midi_ui_buf[]` and calls `midi_ui_record()` once per record, so
+the Z80 parses the channel messages (note/velocity/program/volume/pan) itself
+and redraws only the changed fields. Both builds define `MIDI_UI`, so the
+native player has the dashboard too. The dashboard is a 640×256 bitmap layer
+drawn with the
+`ESC g` protocol on console port `0x80`; the firmware is not involved (no
+`MIDI_PANEL`). It draws the static layout before the file is opened, so the
+absolute scheduler still anchors tick 0 at the first record, and uses the OLED
+8×8 font (regenerated into `software/z80neo/midiplayer/font8.h` by
+`tools/mkfont8.py`) as hardware rectangle fills. `midi_ui_stop()` returns the
+VDP to text mode for the CCP prompt. `MIDI.COM` talks to the same firmware
+ports. It drives its *text* console through BDOS, but `midi_ui.c` emits
+the dashboard bytes straight to port `0x80` (same hardware as BDOS CONOUT) so it
+is not slowed by a BDOS call per byte. Because the file API and the CP/M disk
 layer mount the same FatFS volume, `MIDI.COM` issues **`FILE_REMOUNT_CPM`
 (command 9 on `0xA0`)** after playback; that drops `fileio`'s cached mount and
 re-runs `cpm_disk_init()` so CCP disk I/O survives. See its `README.md`.
@@ -233,8 +247,114 @@ a 128-byte ALV and CSV.
 `sdcard/Z80NEO.INI` currently boots `midiplayer.ihx` (the SD MIDI player); to
 run CP/M instead, set `PROG1=cpmz80neo.hex` and copy it plus
 `CPMDISK0.IMG`–`CPMDISK14.IMG` to the card root. The console (Z80 port `0x80`
-and the firmware's own boot log) is on **UART0, 115200 8N1** (GPIO0/1), shared
+and the firmware's own boot log) is on **UART0, 1152000 8N1** (GPIO0/1), shared
 by the firmware and CP/M.
+
+### RADIANT form designer (`software/cpm/rad`)
+
+A text-mode RAD form designer for CP/M (`RAD.COM`) that saves human-readable
+`.UI` forms and generates standalone `.COM` applications by patching a compact
+form blob over a marker in `RADRT.BIN` (no compiler or runtime file needed on
+the CP/M machine).  80×22 canvas, 48 widgets (BOX, LABEL, FIELD, BUTTON, CHECK,
+RADIO, TEXT, LIST), in-place TEST, and host-side C export.  Build with `make`
+(direct console on ports `0x80`/`0x81`, the z80neo path) or
+`make CONSOLE=bdos` (portable BDOS console); `make ticks-test` runs the real
+CP/M binary end-to-end under `z88dk-ticks` (generate, save, run the generated
+app, exit through OK).  The designer's memory image ends at `$CAEB` with the
+stack at `$D400`; `RADRT.BIN` must be on the same drive (or A:).  `trunc_bss.py`
+works around z88dk issue 3008 by trimming BSS from the flat `.COM`; the
+classic CRT still zeroes BSS at startup.  See `software/cpm/rad/README.md`.
+
+`software/Fuzix/FUZIX/Applications/rad/` is the **native Fuzix** port.  It is
+the same designer/model/UI code with a termios+POSIX `plat_fuzix.c`, built by
+`Makefile.z80` with FCC (`rad`).  Its `RADRT.FUZIX` is a native runtime
+template, so `^G` generates a directly executable Fuzix binary — no CP/M
+runtime, `.COM`, or `runcpm`.  The runtime is stored at
+`/usr/lib/rad/RADRT.FUZIX`; the designer and runtime are installed as
+`/usr/bin/rad` and `/usr/lib/rad/RADRT.FUZIX` by the RAD image.  Both are
+three-bank binaries under the default `DEFAULT_TOP` (0xB000); the designer is
+~42.9 KB text+data+bss.  **Do not chmem `rad` larger**: the z80neo MMU
+switches only the lower three 16 KB pages per process, while
+`0xC000`-`0xFFFF` is shared common memory, so a four-bank request writes into
+the common page and traps with `[illegal]`.  `RADRT.FUZIX` is ~34 KB.  The
+CP/M version above is unchanged and remains the CP/M target.
+
+### Fuzix root in Pico flash / PSRAM
+
+`fuzix_disk.c` probes for a 7 MB MBR image at flash offset **1 MB**
+(`FUZIX_FLASH_OFFSET`).  If present, `fuzix_flash_probe()` selects it before
+the SD probe.  At `fuzix_disk_init()` the image is copied to PSRAM at
+`psram_base + 64 KB` (the first 64 KB are the four PSRAM MMU banks); Fuzix
+then runs from PSRAM and the SD card is free to stay FAT for `.hex`/`.ihx`
+programs and CP/M images.
+
+Writes go to PSRAM and mark 4 KB blocks dirty.  `fuzix_disk_tick()` (main loop)
+writes one dirty 4 KB block back to flash after **500 ms** without a disk
+write, using `flash_safe_execute()` with core 1 locked out.  The Z80 is held in
+`WAIT` by the normal PIO path while the erase/program runs.  A power loss can
+lose up to the last unflushed blocks; the flash image itself remains the last
+clean snapshot.  Firmware must stay below the 1 MB image offset
+(`z80neo.bin` is ~0.67 MB).
+
+Build the image with:
+
+```sh
+tools/build_fuzix_flash_image.sh
+tools/flash_fuzix_image.sh
+```
+
+`disk_flash.img` is 7 MB: MBR + a 6 MB Fuzix filesystem (`fsize 12288`,
+`isize 96`) containing basefs/mini/util/V7-sh/cpm/midiplayer/rad.  The old
+raw-SD/FUZIX.IMG paths remain as fallbacks when no flash image is present.
+
+### Zeal 8-bit OS (`tools/zeal/`)
+
+A native Zeal 8-bit OS port.  The OS runs as a normal `.hex` at `0x0000`; the
+firmware supplies the z80neo MMU, the console and a disk.  The port uses the
+**MMU-enabled** kernel, not the no-MMU one, because the firmware MMU already
+matches Zeal's protocol exactly: pages on ports `0xF0`–`0xF3`, RAM physical
+base `0x80000` → page `0x20`.
+
+`tools/zeal/install.sh` adds `target/z80neo` + `configs/z80neo/os.conf` to a
+CMake/Kconfig-era Zeal checkout and patches the root `Kconfig`;
+`tools/zeal/build.sh` builds and emits:
+
+* `tools/zeal/out/zeal.hex` — kernel (~8.7 KB, must stay < 16 KB)
+* `tools/zeal/out/CPMDISK14.IMG` — rawtable image with `A:/init.bin`, padded to
+  the CP/M geometry (845312 bytes) and served through ports `0xE0`–`0xE3`
+
+Copy both to the SD root and load `zeal.hex` from the Files menu (or set
+`PROG1=zeal.hex` in `Z80NEO.INI` with a `Z80NEO_USE_INI=ON` build).  A card
+with `zeal.hex` and no `cpmz80neo.hex` auto-boots it through the default
+probe.  Do not boot it with `FUZIX.IMG` present: that sets `fuzix_mode` and
+hijacks the disk ports.  A board with the 7 MB Fuzix image in Pico flash also
+boots Fuzix first; build with `-DZ80NEO_NO_FUZIX_FLASH=ON` to skip that probe
+(option added to `firmware/z80neo/CMakeLists.txt`; the flash image is left
+untouched).  Verified on hardware: boot to `A:/>`, `ls`, `echo hello`,
+`mkdir x` (read-only error), and `less init.bin` (raw mode + VT100 ioctls).
+
+The target drivers are `target/z80neo/console.asm` (stdout/stdin on
+`0x80`/`0x81`, cooked/raw input, VT100 clear/cursor ioctls) and
+`zdisk.asm` (32-bit byte offsets → 512-byte sectors → the firmware's 128-byte
+CP/M sectors; read and read-modify-write).  `mmu.asm` is Zeal's page allocator
+with the bitmap reduced to 20 pages (3 bytes), and `include/mmu_h.asm`
+declares `MMU_RAM_SIZE = 20 * 0x4000`.  Memory map: kernel in page 0
+(physical `0x20`), kernel RAM in `0x22`, user pages from `0x21`/`0x23`.
+
+Firmware support added for it in `memory.c`: `phys_to_bank()` rejects pages
+outside `0x20`–`0x33` (previously a ROM-page request wrapped and indexed
+`ram[]` out of bounds), and `mmu_reset_pages()` restores the identity mapping
+before releasing reset, so a program loaded from the menu starts in bank 0
+even after CP/M/Fuzix remapped pages.
+
+`tools/zeal/sim_boot.py` boots the image offline with the Z80 core from
+`tools/z80_boot_sim.py`; it prints the Zeal banner and `A:/>` prompt.  The
+simulator has no `IX`/`IY` prefix support, so entering a command stops it —
+boot, MMU, console and the `init.bin` load path are covered.
+
+Known limits: 320 KB RAM (20 pages; pages above `0x33` are rejected), kernel
+< 16 KB, page 0 is RAM (not write-protected), no timer/RTC driver, rawtable
+disk is read-only, Zeal ROM pages `0x00`–`0x1F` read as zero.
 
 ### Software collection → disk images
 
@@ -316,23 +436,12 @@ Windows `tools/CPMTG(English)/CpmtoolsGUI.exe`.
   initialised by `uart1_init()` and polled by `uart1_poll()`; `0x91` mirrors the
   console status bits (bit0 = RX ready, bit1 = TX ready). It is independent of
   the console UART0 and is not wired to the Fuzix serial interrupt.
-  The **NullVDP SPI link** (`src/spi_vdp.c`, polled from the main loop) adds
-  ports `0x94` (write = console byte to the FPGA VDP) and `0x95` (read = link
-  status: bit0 TX ready, bit1 RX available, bit7 present). It is a software
-   PIO SPI master (mode 0, acknowledged 32-bit frames with CRC-8,
-   MISO/MOSI/SCK/CS = GPIO34/35/36/37) to the Tang Primer 20K NullVDP: every
-   console byte drained from the TX ring is mirrored to it, and keyboard bytes
-   it reports are injected into the console RX ring (`console_inject_rx`, which
-   bypasses the local-echo filter). Invalid frames are retried and duplicate
-   sequence numbers are suppressed by the FPGA, so a physical error cannot
-   desynchronize the console parser. The link is enabled only if the slave
-   response carries ID `0x4E` (`VDP_ID_VALUE`).
 - **Clock / reset** — `src/z80clock.pio` generates the Z80 clock on **GPIO32**
   (`GPIO_PWM_SIG`); the PIO output pin is a parameter so the define is honoured.
-  `CPU_SPEED` in `main.c` is the frequency and `CPU_DUTY` is the HIGH-time
-  fraction; both default to 128 kHz / 50% and are overridable at boot from
-  `Z80NEO.INI` (`Z80_KHZ` 32..1000, `Z80_DUTY` 5..95 %), applied by re-configuring
-  the clock SM after the INI is parsed (before the Z80 reset is released). The
+  `CPU_SPEED` in `main.c` is the firmware-selected frequency (currently 576 kHz) and
+  `CPU_DUTY` is the HIGH-time fraction (default 50%). Frequency is not read from
+  `Z80NEO.INI`; only duty (`Z80_DUTY`, 5..95 %) is configurable there. The clock
+  SM is re-configured while the Z80 is held in reset. The
   period is
   the SM clock divider and the high/low split is a pair of X/Y loop counts
   loaded into the program once, so frequency and duty are independent (~0.4%
@@ -360,10 +469,28 @@ Windows `tools/CPMTG(English)/CpmtoolsGUI.exe`.
 - **Boot** — `main.c` mounts SD, reads `Z80NEO.INI` (`sd_read_init`), loads the
   Intel HEX program (`load_file`) into banks, holds the Z80 in reset, then
   starts the PIO handler and releases reset.
-- **Hard fault** — `src/hardfault.c` overrides `isr_hardfault` and dumps fault
-  registers + stack frame to UART0.
+- **Hard fault** — `src/hardfault.c` overrides `isr_hardfault`. It dumps the
+  fault registers + stack frame to UART0 and then **recovers**: the PIO holds
+  Z80 `WAIT` until the ARM services a cycle, so a spinning hard-fault handler
+  freezes the Z80 until a manual reset. Instead the handler now holds the Z80
+  in reset (GPIO33 low) and, once `system_up` is set, reboots the Pico via
+  `watchdog_reboot` so a transient ARM fault self-heals (a boot-time fault
+  halts with the Z80 reset rather than reboot-looping). The fault count and the
+  last faulting `pc`/`lr`/`cfsr` are kept in `watchdog_hw->scratch[0..3]` and
+  logged at boot ("Recovered ARM faults: N (last pc=… lr=… cfsr=…)").
+- **Hang backstop** — the Z80 is stalled on `WAIT` for every bus cycle the ARM
+  services, so any main-loop hang freezes the Z80 until a manual reset. `main()`
+  enables a 5 s hardware watchdog (`watchdog_enable(5000, 1)`, paused on debug)
+  that is kicked every loop iteration and while the menu has the Z80 paused.
 
-### `Z80NEO.INI` format (SD card)
+### `Z80NEO.INI` format (optional SD card overrides)
+
+The firmware now boots from **code defaults** in `src/memory.c` and does not
+read this file by default.  The no-INI boot path probes for a raw Fuzix
+`disk.img` MBR (`0x7E`/`0x7F`) first, then looks for `FUZIX.IMG` (built-in
+Fuzix kernel) or `cpmz80neo.hex` (CP/M) on FAT.  Build with
+`-DZ80NEO_USE_INI=1` (CMake option `Z80NEO_USE_INI=ON`) to restore the
+per-card INI overrides below.  The defaults match the shipped sample file.
 
 Preferred format is named `KEY=VALUE` lines (also accepts `KEY:VALUE` or
 whitespace as separator; keys are case-insensitive; `#`/`;` comment and blank
@@ -375,14 +502,12 @@ lines are ignored; order-independent; unknown keys are ignored). Keys:
 | `CANCEL2`, `CANCEL`, `OK`, `BACK`, `DOWN`, `UP` | ADC thresholds, 3 hex digits each |
 | `PROG1`..`PROG4` | program filenames (`BANK_PROG[0..3]`); only `PROG1` is loaded at startup |
 | `DEBUG` | `1` = hold in a busy loop at boot |
-| `FUZIX` | `F`/`f`/`1` = full-RAM load + hardware `/INT` |
-| `BAUD` | UART0 console baud (`UART_BAUD` in `src/memory.c`, default `BAUD_RATE` = 115200) |
-| `UART1_BAUD` | UART1 baud (`UART1_BAUD`, default 115200); any 300..3000000, but `0x92` config only exposes the 10 standard codes |
+| `FUZIX` | `F`/`f`/`1` = full-RAM load + hardware `/INT`; the kernel is the built-in `fuzix_builtin.c` in Pico flash, not a SD HEX |
+| `BAUD` | UART0 console baud (`UART_BAUD` in `src/memory.c`, default `BAUD_RATE` = 1152000) |
+| `UART1_BAUD` | UART1 baud (`UART1_BAUD`, default 115200 via `UART1_BAUD_DEFAULT`); any 300..3000000, but `0x92` config only exposes the 10 standard codes |
 | `UART1_FORMAT` | UART1 line format, `8N1`-style: data bits 5-8, parity N/E/O, stop 1/2 (default `8N1`) |
-| `Z80_KHZ` | Z80 clock in kHz, 32..1000 (default `128`). Raise in steps and check for corruption; the NMOS Z80 samples WAIT relative to the clock |
 | `Z80_DUTY` | Z80 clock HIGH-time duty in %, 5..95 (default `50`) |
 | `MIDI_GROUP_X10`, `MIDI_BYTE_X10` | MIDI player optional speed trim, tenths of a ms subtracted from each record's delay (defaults `0` / `0`); raise to play faster. The absolute scheduler makes this unnecessary in normal use |
-| `MIDI_PANEL` | `1`/`0` (or `ON`/`OFF`) = firmware console channel monitor while a MIDI file plays (default `1`); set `0` for a raw, non-VT102 terminal |
 | `SCREENSAVER` | `1`/`0` (or `ON`/`OFF`) = idle OLED screensaver enabled (default `1`) |
 | `SS_MODE` | screensaver demo: `Puzzle` (default), `Snake`, `Starfield`, `Life`, `Bounce` (index `0`..`4` also accepted) |
 | `SS_IDLE` | idle seconds before the screensaver starts, 5..3600 (default `30`) |
@@ -393,8 +518,12 @@ line = ADC-debug flag, second = FUZIX flag; a `BAUD <n>` line may appear anywher
 among them). The layout is auto-detected from whether the first non-comment line
 contains `=` or `:`. See `sdcard/Z80NEO.INI`.
 
-Program images are Intel HEX. Both the `.hex` (CP/M) and `.ihx` (Fuzix/z80dk)
-spellings are accepted by the loader, and the Files menu lists both
+The built-in Fuzix kernel is `src/fuzix_builtin.c`, generated from
+`software/Fuzix/FUZIX/Kernel/platform/platform-z80neo/fuzix.bin` by
+`tools/fuzix_bin2c.py`; keep it in the firmware tree.  With no INI, the SD card
+only supplies `FUZIX.IMG` (FAT) or a raw `disk.img` card.  Program images are
+Intel HEX. Both the `.hex` (CP/M) and `.ihx` (Fuzix/z80dk) spellings are
+accepted by the loader, and the Files menu lists both
 (`is_prog_file()` in `src/memory.c`); the filenames in `BANK_PROG[]` are used
 verbatim, so either works there too.
 
@@ -504,49 +633,6 @@ changes so a stale flash config is rejected and rewritten.
   `lib/PicoVGA/render/render_stubs.S` and RP2040-only reg headers are guarded in
   `lib/PicoVGA/global.h`.
 
-## NullVDP (Tang Primer 20K FPGA VDP)
-
-`vdp/NullVDP/` is a **Verilog** VDP for the z80neo on a Sipeed **Tang Primer
-20K** (GW2A-LV18PG256C8/I7) + Dock, built with **oss-cad-suite**
-(`~/Apps/oss-cad-suite`; yosys → nextpnr-himbaechel → gowin_pack →
-openFPGALoader), HDMI 640×480 output.  It is a fork of the local
-`tangprimer20k-oss-examples/dummy_terminal` example and is being grown into a
-hardware implementation of the same console protocol the RP2350 VoidVDP speaks
-(`doc/vdp_protocol.md`, `common/z80neo_protocol.h`), driven over **SPI** instead
-of UART.  Build/program/sim: `./build.sh [program|sim]`; extra sims include
-`make sim-gfx` (the `ESC g` path).  Phase 2 (colour text:
-per-cell fg/bg + 16-colour palette, SGR, cursor/erase, hardware scroll, input
-FIFO) is done and covered by `sim/tb_terminal.v`.
-Phase 3 (**SPI** — `src/spi_slave.v` plus the firmware master `src/spi_vdp.c`
-and Z80 ports `0x94`/`0x95`) is done: SPI console bytes (highest priority) feed
-the terminal and PS/2 keyboard bytes are pushed to the host RX FIFO; see
-`doc/nullvdp_spi_protocol.md`.  The link is on **Dock PMOD03** (SCK N6, MOSI A11,
-MISO B11, CS D11; Pico GPIO36/35/34/37).  It **must not** use bank-0/1 balls
-(e.g. PMOD02's D14 = `1/IOT44A`): the HDMI TMDS runs over true-LVDS, which forces
-banks 0/1 into LVDS mode, so those balls cannot do single-ended LVCMOS while HDMI
-is active and the SPI clock silently dies.
-Phase 4 (**`ESC g` bitmap layer**) is **done**: `src/gfx_buffer.v` holds three
-1-bit 640×256 bitplanes (30 BSRAM blocks; the whole design is 39/46, ~19% LUT),
-`src/gfx_engine.v` draws pixel/Bresenham-line/fill/clear, `src/terminal_handler.v`
-collects each command payload and stalls the console until the engine is done,
-and `src/text_controller.v` shows the layer centred (112-line bars) instead of
-the text grid while active (the F12 menu still overlays).  It is **8 colours**
-(3bpp — the low 3 bits of a colour byte pick palette 0–7); 16-colour 4bpp would
-need ~36 blocks and does not fit BSRAM next to the text/overlay buffers.  Text is
-not rendered into the bitmap (the text grid is kept and reappears on mode off).
-Because the layer speaks the shared protocol, the z88dk `+z80neo` graphics API
-(`software/z88dk/libsrc/target/z80neo/gfx/z80neo_gfx.c`) and
-`software/z80neo/demos/` run on the NullVDP unchanged (colours 8–15 map to 0–7);
-`make sim-gfx` covers it (`sim/tb_gfx.v`).
-The F12 options menu sets `cursor_en` / `local_echo` / `pal_bright`.
-**Local echo** is three-state **AUTO / ON / OFF** (default AUTO): AUTO echoes
-PS/2 keys locally only when the z80neo host is *not* driving the display, ON
-forces local echo even while the host polls the SPI link, OFF never does.
-`host_active` (any SPI traffic within ~0.15 s) alone could not be overridden
-because the firmware polls the link continuously, so the menu toggle had no
-effect while the Pico was attached — set ON to type locally.  See
-`vdp/NullVDP/README.md` for the roadmap.
-
 ## sdl_client (PC SDL3 VT100 terminal)
 
 `sdl_client/` is a **PC-side** terminal, not firmware: it opens a serial port
@@ -586,13 +672,34 @@ Not yet fixed:
    3/3/3/3 µs is validated on the current board (1/1/2/2 was marginal and
    caused `^@`/warm-boot corruption). Raise them in `z80bus_pio.c` if data-bit
    errors appear.
-3. **The Z80 clock is limited by the WAIT round-trip.** The NMOS Z0840004
-   samples `WAIT` before the Pico has asserted it, so above the stable point it
-   reads garbage and warm-boots. With the clock buffered to 5 V
-   (GPIO32 → 74HCT245), **~128 kHz is stable on this board**; 256 kHz derails
-   (garbled `dir`, `^@` flood, warm-boot loop). The NMOS clock input also
-   wants a ~5 V swing. Raise `CPU_SPEED` only with a faster WAIT path / bus
-   redesign, and verify against the UART boot log and a repeated `dir`.
+3. **The Z80 clock ceiling is ~576 kHz.** The `clocktest.hex` serial echo passed
+   at every step from **128 kHz up to 1000 kHz**, and the memory-cycle-timeout
+   rate stayed at the 128 kHz baseline (~1/min) through **576 kHz**, then rose
+   sharply: 608 kHz ≈ 3.5×, 640 ≈ 8/45 s, 768 ≈ 15/45 s, 896 ≈ 40/45 s. The
+   current default is **576 kHz** (4.5× the old 128 kHz). Note the *effective*
+   throughput is capped by the ~9.6 µs/access ARM service time, not the clock,
+   so 576 kHz is not 4.5× faster in wall-clock work. This validates only the
+   test program's serial echo, not CP/M or MIDI timing. The old "256 kHz
+   derails / 158–160 kHz fails" notes no longer reproduce on current firmware;
+   the earlier failures were most likely the (now-fixed) main-loop hang and
+   core-0 derail. The NMOS clock input still wants a ~5 V swing.
+4. **Core 0 occasionally derails into the Z80 RAM array.** SWD captures show
+   `MSP`/`PC` inside `ram[]` (e.g. `0x20010360`, `0x2001041e`) with `CFSR`
+   `UNDEFINSTR` (`0x10000`) or `NOCP` (`0x80000`) and `HFSR` `FORCED` — the ARM
+   executes non-code and faults; before this the handler spun forever and the
+   PIO froze the Z80 in `WAIT` (the "Z80 gets stuck, needs a reset" symptom).
+   `CPACR` is a *consequence* (the derail writes `0xC000`), not the cause: it is
+   `0xF0C300` at boot and stays there when the core is sane. `hardfault.c` now
+   self-recovers (see Hard fault) and records `pc`/`lr`/`cfsr`, but the trigger
+   stays unidentified and is **rare** (~1 per 10–20 min; several 8–9 min runs
+   reproduced none). Ruled out so far: 4 KB stack overflow (painted-stack
+   `diag_stack_hwm` peaked 2996/4096 B), and the `screen[]`/framebuffer
+   wild-write vector (a negative x or out-of-table glyph in `WriteChar`, now
+   bounds-checked and counted in `diag_ui_oob` — never tripped). The one real
+   `ram[]` OOB (a HEX record crossing a 16 KB boundary in `load_file`, which
+   used the record-start offset for every byte) is fixed. Next: arm a DWT
+   write-watchpoint on a should-never-change global, or bisect subsystems
+   (screensaver) across long runs.
 
 Fixed:
 

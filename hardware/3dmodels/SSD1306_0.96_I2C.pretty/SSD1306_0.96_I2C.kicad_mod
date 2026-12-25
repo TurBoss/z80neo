@@ -1,0 +1,41 @@
+(footprint "SSD1306_0.96_I2C"
+	(version 20260206)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(descr "0.96 inch 128x64 I2C OLED display module, 3D model only")
+	(tags "OLED SSD1306 128x64 I2C display")
+	(property "Reference" "OLED1"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SSD1306 128x64 I2C"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(model "${KIPRJMOD}/3dmodels/SSD1306_0.96_I2C.step"
+		(offset
+			(xyz 0 0 8.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

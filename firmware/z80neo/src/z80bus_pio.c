@@ -9,6 +9,9 @@
 
 #include <stdio.h>
 #include "z80bus_pio.h"
+
+#include <hardware/clocks.h>
+#include <hardware/watchdog.h>
 #include "pico/stdlib.h"
 #include "hardware/pio.h"
 #include "hardware/gpio.h"
@@ -92,10 +95,30 @@ volatile bool z80bus_diag_reset = false;
 // string and echoed '^@'.  3/3/3/3 is validated on the current board; raise
 // DATA first if data-bit errors reappear (e.g. an '8' read back as '9'), then
 // the address/IO values.
-#define BUS_DATA_SETTLE_US    3
-#define BUS_ADDR_LO_SETTLE_US 3
-#define BUS_ADDR_HI_SETTLE_US 3
-#define BUS_IO_PORT_SETTLE_US 3
+//
+// Overridable from Z80NEO.INI with BUS_DATA_US / BUS_ADDR_LO_US /
+// BUS_ADDR_HI_US / BUS_IO_US so the timing can be swept at 576 kHz without
+// rebuilding.  Note that the Z80 is WAIT-stalled for these delays, so they
+// are pure overhead: the CPU clock does not make them shorter.
+#ifndef Z80_BUS_SETTLE_US
+#define Z80_BUS_SETTLE_US 3
+#endif
+uint32_t bus_data_settle_us    = Z80_BUS_SETTLE_US;
+uint32_t bus_addr_lo_settle_us = Z80_BUS_SETTLE_US;
+uint32_t bus_addr_hi_settle_us = Z80_BUS_SETTLE_US;
+uint32_t bus_io_settle_us      = Z80_BUS_SETTLE_US;
+
+// Settle delays must NOT be timer-based.  TIMERAWL / the 1 us tick has been
+// observed to stop (WATCHDOG TICK.RUNNING = 0) while the cores keep running;
+// busy_wait_us_32() then spins forever, freezing the Z80 mid-fetch (and the
+// watchdog cannot recover it — it is driven by the same tick).  Counting CPU
+// cycles is equivalent at a fixed sysclk and immune to that failure.
+static uint32_t bus_cycles_per_us = 150; // reset in z80bus_pio_init()
+
+static inline void bus_wait_us(uint32_t us) {
+    if (us)
+        busy_wait_at_least_cycles(us * bus_cycles_per_us);
+}
 
 // Short mux-switch settle (~300 ns) for reading the address through SEL1/SEL2.
 static inline void bus_settle(void) {
@@ -161,22 +184,17 @@ static void handle_iorq(void) {
         return;
     }
     gpio_put(SEL2_OUT, 1); gpio_put(SEL1_OUT, 0);
-    busy_wait_us_32(BUS_IO_PORT_SETTLE_US);
+    bus_wait_us(bus_io_settle_us);
     uint8_t port = bus_read_stable();
     gpio_put(SEL1_OUT, 1); gpio_put(SEL2_OUT, 1);
 
     if (!gpio_get(WR_INPUT)) {
         gpio_put(SEL3_OUT, 0); gpio_put(DIR3_OUT, 0);
 
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
+        bus_wait_us(bus_data_settle_us);
 
         io_w_op = bus_read_stable();
         gpio_put(SEL3_OUT, 1);
-        // Also sample A8-A15 (the Z80 places OUT data on the high addr byte too)
-        gpio_put(SEL2_OUT, 0);
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
-        diag_io_hi = bus_read_stable();
-        gpio_put(SEL2_OUT, 1);
         diag_io_port = port; diag_io_data = io_w_op;
         io_write_port(port, io_w_op); io_op++;
         diag_record(3, port, io_w_op);
@@ -195,7 +213,7 @@ static void handle_iorq(void) {
         set_bus_dir(1);
 
         // Let the data propagate to the Z80 pins before releasing WAIT.
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
+        bus_wait_us(bus_data_settle_us);
 
         pio_sm_put(bus_pio, io_sm, 0);  // release PIO WAIT
         // Hold the data until the Z80 has latched it (T3), then release the bus
@@ -233,16 +251,16 @@ static void handle_mem(void) {
 
     // Real read or write: RD/WR asserted and the Z80 is stalled in T2/TW.
     // Give the Z80 time to finish driving the address before sampling the mux.
-    busy_wait_us_32(2);
+    bus_wait_us(2);
     gpio_put(SEL3_OUT, 1); gpio_put(SEL2_OUT, 1);
     gpio_put(SEL1_OUT, 0);
     // Settle the mux + level shifter before sampling the address low byte.
-    busy_wait_us_32(BUS_ADDR_LO_SETTLE_US);
+    bus_wait_us(bus_addr_lo_settle_us);
     uint8_t al = bus_read_stable();
     uint32_t m = (1u << SEL1_OUT) | (1u << SEL2_OUT);
     gpio_put_masked(m, (1u << SEL1_OUT));
     // Settle the mux + level shifter before sampling the address high byte.
-    busy_wait_us_32(BUS_ADDR_HI_SETTLE_US);
+    bus_wait_us(bus_addr_hi_settle_us);
     uint8_t ah = bus_read_stable();
     gpio_put(SEL2_OUT, 1);
     uint16_t addr = al | ((uint16_t)ah << 8);
@@ -255,7 +273,7 @@ static void handle_mem(void) {
         gpio_put_masked(bus_mask, (uint32_t)r << BUS_GPIO_START);
         gpio_set_dir_masked(bus_mask, bus_mask);
         // Let the data propagate to the Z80 pins before releasing WAIT.
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
+        bus_wait_us(bus_data_settle_us);
         // diag: what we drove vs what is on the pins
         diag_addr = addr; diag_drive = r;
         diag_gpio = (gpio_get_all() & bus_mask) >> BUS_GPIO_START;
@@ -281,9 +299,16 @@ static void handle_mem(void) {
         // timeout.  Draining the io SM here prevents an IORQ deadlock.
         int mto = 200000;
         while (!gpio_get(MREQ_INPUT) && --mto) {
-            while (!pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
+            // Bounded, like z80bus_pio_poll(): a Z80 that spins on an I/O
+            // port would otherwise keep this inner drain busy forever, so
+            // neither the console drain nor the watchdog in the main loop
+            // would ever run (the Z80 waits for TX room that cannot appear).
+            uint32_t io_budget = 8;
+            while (io_budget-- && !pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
                 pio_sm_get(bus_pio, io_sm); handle_iorq();
             }
+            if ((mto & 255) == 0)
+                watchdog_update();
             tight_loop_contents();
         }
         if (!mto) diag_mem_timeouts++;
@@ -301,7 +326,7 @@ static void handle_mem(void) {
     } else if (!gpio_get(WR_INPUT)) {
         gpio_put(SEL3_OUT, 0); gpio_put(DIR3_OUT, 0);
 
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
+        bus_wait_us(bus_data_settle_us);
 
         uint8_t d = bus_read_stable();
         gpio_put(SEL3_OUT, 1);
@@ -310,18 +335,24 @@ static void handle_mem(void) {
 
         int mto = 200000;
         while (!gpio_get(MREQ_INPUT) && --mto) {
-            while (!pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
+            // Bounded, like z80bus_pio_poll(): a Z80 that spins on an I/O
+            // port would otherwise keep this inner drain busy forever, so
+            // neither the console drain nor the watchdog in the main loop
+            // would ever run (the Z80 waits for TX room that cannot appear).
+            uint32_t io_budget = 8;
+            while (io_budget-- && !pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
                 pio_sm_get(bus_pio, io_sm); handle_iorq();
             }
+            if ((mto & 255) == 0)
+                watchdog_update();
             tight_loop_contents();
         }
         if (!mto) diag_mem_timeouts++;
 
-        busy_wait_us_32(BUS_DATA_SETTLE_US);
-        // Debug: pause 1 ms after the read cycle completes (Z80 has latched
-        // the data and the bus is released) — drastically slows Z80 execution
-
-        //  busy_wait_us_32(100);
+        // The Z80 has already latched/released the data (MREQ high).  Only a
+        // short mux turnaround is needed before the next cycle can start; a
+        // full data settle here is pure wasted time on every memory write.
+        bus_settle();
 
         gpio_set_dir_masked(bus_mask, 0);
         gpio_put(SEL3_OUT, 1); gpio_put(DIR3_OUT, 0);
@@ -343,12 +374,31 @@ uint32_t z80bus_pio_poll(void) {
     // were serviced first, handle_mem would wait for MREQ to go HIGH while the
     // io SM still held WAIT, stalling 20 ms and then releasing the data bus
     // before the Z80 could latch the opcode.
-    while (!pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
+    //
+    // Both loops below run until the FIFO is momentarily empty, which under a
+    // sustained Z80 burst (INIR copies, CP/M's directory scans) can be many
+    // seconds — long enough to trip the 5 s backstop watchdog and reboot the
+    // machine.  Servicing a bus cycle IS forward progress, so kick the watchdog
+    // here: it then only fires when the ARM really stops servicing the bus.
+    // Bounded per call.  A Z80 that spins on an I/O port (CP/M polls CONSTAT
+    // while the console TX ring is full) keeps the FIFO non-empty forever, so
+    // an unbounded drain never returns to the main loop — which is the only
+    // place the console is drained.  That deadlocked the machine: the Z80
+    // waited for TX room that could never appear.  Processing a few cycles per
+    // call lets the main loop (console, timers, watchdog) run in between; the
+    // pending cycle is simply serviced on the next call, and the Z80 stays in
+    // WAIT until then.
+    uint32_t kick = 0;
+    uint32_t budget = 8;
+    while (budget-- && !pio_sm_is_rx_fifo_empty(bus_pio, io_sm)) {
         pio_sm_get(bus_pio, io_sm); handle_iorq(); d++;
+        if ((++kick & 63u) == 0) watchdog_update();
     }
     // Then memory cycles.
-    while (!pio_sm_is_rx_fifo_empty(bus_pio, mem_sm)) {
+    budget = 8;
+    while (budget-- && !pio_sm_is_rx_fifo_empty(bus_pio, mem_sm)) {
         pio_sm_get(bus_pio, mem_sm); handle_mem(); d++;
+        if ((++kick & 63u) == 0) watchdog_update();
     }
     return d;
 }
@@ -387,6 +437,11 @@ void z80bus_pio_init(unsigned int z80_khz) {
     if (pio_active) return;
     bus_pio = pio0; mem_sm = 0; io_sm = 1;
     (void)z80_khz;
+
+    // Cycle-based settle waits (see bus_wait_us): one microsecond of CPU time.
+    bus_cycles_per_us = clock_get_hz(clk_sys) / 1000000u;
+    if (bus_cycles_per_us == 0)
+        bus_cycles_per_us = 1;
 
     // WAIT is open-drain: enable the pad pull-ups and let the PIO drive the
     // pins LOW (assert) or high-Z (release).  Push-pull would contend because
@@ -437,10 +492,10 @@ void z80bus_pio_stats(void) {
 // Format the active settle delays for the OLED menu, e.g. "1/1/2/2 us".
 void z80bus_pio_settle_str(char *buf, unsigned int n) {
     snprintf(buf, n, "%lu/%lu/%lu/%lu us",
-             (unsigned long)BUS_ADDR_LO_SETTLE_US,
-             (unsigned long)BUS_ADDR_HI_SETTLE_US,
-             (unsigned long)BUS_DATA_SETTLE_US,
-             (unsigned long)BUS_IO_PORT_SETTLE_US);
+             (unsigned long)bus_addr_lo_settle_us,
+             (unsigned long)bus_addr_hi_settle_us,
+             (unsigned long)bus_data_settle_us,
+             (unsigned long)bus_io_settle_us);
 }
 bool z80bus_pio_is_active(void) { return pio_active; }
 void z80bus_pio_suspend(void) {

@@ -39,6 +39,11 @@ extern volatile bool DEBUG_ADC;
 // Z80 clock frequency in Hz (defined in main.c)
 extern float CPU_SPEED;
 
+// Runtime Z80 clock selection (port 0xAC).  Codes index a fixed table of
+// frequencies; the change is applied while the Z80 is WAIT-stalled.
+void z80_clock_set_code(uint8_t code);
+uint8_t z80_clock_get_code(void);
+
 // Z80 clock HIGH-time fraction of each period, 0.05..0.95 (defined in main.c)
 extern float CPU_DUTY;
 
@@ -46,11 +51,12 @@ extern float CPU_DUTY;
 // UART
 // ---------------------------------------------------------------------------
 
-#define UART_ID    uart0
-#define BAUD_RATE  115200
-#define DATA_BITS  8
-#define STOP_BITS  1
-#define PARITY     UART_PARITY_NONE
+#define UART_ID            uart0
+#define BAUD_RATE          1152000
+#define UART1_BAUD_DEFAULT 115200
+#define DATA_BITS          8
+#define STOP_BITS          1
+#define PARITY             UART_PARITY_NONE
 
 // Second UART (SIO channel B): hardware UART1 on GPIO38/39, exposed to the
 // Z80 on ports 0x90 (data) / 0x91 (status).  Independent of the console UART0.
@@ -160,13 +166,6 @@ void uart1_configure(uint32_t baud, uint8_t data_bits, uint8_t stop_bits, uint8_
 
 #define ADC_KEYS_INPUT 40   // ADC KEYS
 
-// NullVDP SPI link (Pico = master).  Free GPIO34-37.  (UART1 moved to 38/39.)
-// MISO=34 (B11), MOSI=35 (A11), SCK=36 (N6), CS=37 (D11).
-#define VDP_SPI_MISO_PIN 34
-#define VDP_SPI_MOSI_PIN 35
-#define VDP_SPI_SCK_PIN  36
-#define VDP_SPI_CS_PIN   37
-
 #define PICO_I2C_INSTANCE i2c1
 
 // ---------------------------------------------------------------------------
@@ -190,6 +189,12 @@ extern volatile uint8_t cur_bank;
 
 // Address
 extern volatile uint16_t m_adr;
+
+// Diagnostics for the ARM core-0 derail hunt (see AGENTS "Known review
+// findings").  `diag_ram_oob` counts writes that would have run past a RAM
+// bank; `diag_stack_hwm` is the deepest measured main-stack usage in bytes.
+extern volatile uint32_t diag_ram_oob;
+extern volatile uint32_t diag_stack_hwm;
 
 // I/O ops
 extern volatile uint8_t io_r_op;
@@ -242,6 +247,7 @@ extern char   BANK_PROG[4][FILE_LENGTH];
 
 // Fuzix support: full-RAM loader, hardware /INT and the raw LBA block device
 extern volatile bool    fuzix_mode;
+extern volatile bool    fuzix_flash_mode;
 extern volatile uint8_t fuzix_irq_pending;
 
 #define FUZIX_IRQ_TIMER  0x01
@@ -270,8 +276,6 @@ void set_bus_dir(int direction);
 // UART
 char read_uart_char(void);
 void uart_rx_poll(void);
-/* Push a byte (e.g. from the VDP keyboard) into the console RX ring. */
-void console_inject_rx(uint8_t c);
 void echo_track_tx(uint8_t c);
 void uart_status_handler(void);
 

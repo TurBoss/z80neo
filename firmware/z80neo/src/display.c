@@ -10,6 +10,7 @@
 
 #include <hardware/adc.h>
 #include <hardware/gpio.h>
+#include <pico/flash.h>
 #include <pico/stdlib.h>
 #include <pico/time.h>
 
@@ -18,6 +19,7 @@
 
 #include "cpm_disk.h"
 #include "display.h"
+#include "fuzix_disk.h"
 #include "logo.h"
 #include "memory.h"
 #include "screensaver.h"
@@ -614,6 +616,15 @@ static void ui_menu_move(int d) {
 		ui_menu_top = ui_menu_sel - MENU_VISIBLE + 1;
 }
 
+/* SD menu access mounts/unmounts volume 0; re-open whichever disk backend
+   the Z80 is using.  In Fuzix mode that is FUZIX.IMG, not the CP/M drives. */
+static void ui_restore_disk(void) {
+	if (fuzix_mode)
+		fuzix_disk_init();
+	else
+		cpm_disk_init();
+}
+
 static void ui_files_scan(void) {
 	ui_z80_pause();
 	ui_file_count = count_files();
@@ -623,7 +634,7 @@ static void ui_files_scan(void) {
 		ui_file_idx = 1;
 	if (ui_file_count)
 		select_file_no(ui_file_idx);
-	cpm_disk_init(); // browsing re-mounts the volume; restore cpm handles
+	ui_restore_disk(); // browsing re-mounts the volume; restore disk handles
 	ui_z80_resume();
 }
 
@@ -637,7 +648,7 @@ static void ui_files_step(int d) {
 		ui_file_idx = 1;
 	ui_z80_pause();
 	select_file_no(ui_file_idx);
-	cpm_disk_init();
+	ui_restore_disk();
 	ui_z80_resume();
 }
 
@@ -647,7 +658,7 @@ static void ui_files_load(void) {
 	ui_z80_pause();
 	if (select_file_no(ui_file_idx) == ui_file_idx) {
 		load_file(false);
-		cpm_disk_init(); // load_file() unmounted "0:"
+		ui_restore_disk(); // load_file() unmounted "0:"
 	}
 	ui_z80_resume();
 }
@@ -848,6 +859,7 @@ static void ui_handle_button(button_state b) {
 
 void display_loop(void) {
 	enable_fpu();
+	flash_safe_execute_core_init();
 	button_state buttons = NONE;
 	bool buttons_enabled = false; // keypad verified to rest at NONE
 	bool buttons_checked = false;

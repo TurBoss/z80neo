@@ -13,9 +13,9 @@ add_executable(z80neo
  src/i2c_ee.c
  src/cpm_disk.c
  src/fuzix_disk.c
+ src/fuzix_builtin.c
  src/hardfault.c
  src/z80bus_pio.c
- src/spi_vdp.c
  src/bootlogo.c
  src/main.c
     )
@@ -33,8 +33,6 @@ pico_generate_pio_header(z80neo ${CMAKE_CURRENT_LIST_DIR}/src/z80bus_pio.pio)
 # PIO clock generator (replaces PWM to free GPIO33)
 pico_generate_pio_header(z80neo ${CMAKE_CURRENT_LIST_DIR}/src/z80clock.pio)
 
-pico_generate_pio_header(z80neo ${CMAKE_CURRENT_LIST_DIR}/src/spi_vdp.pio)
-
 option(PSRAM_ENABLE "Enable PSRAM on RP2350 BB48R" OFF)
 if(PSRAM_ENABLE)
   target_compile_definitions(z80neo PRIVATE
@@ -43,6 +41,21 @@ if(PSRAM_ENABLE)
     PICO_PSRAM_SIZE_BYTES=8388608
   )
   message(STATUS "PSRAM enabled (CS=GPIO8, 8MB)")
+endif()
+
+# Boot-time options come from code defaults (memory.c).  Enable this only if
+# you still want the optional Z80NEO.INI overrides on the SD card.
+option(Z80NEO_USE_INI "Read Z80NEO.INI overrides at boot" OFF)
+if(Z80NEO_USE_INI)
+  target_compile_definitions(z80neo PRIVATE Z80NEO_USE_INI=1)
+endif()
+
+# Testing / multi-OS cards: do not boot the Fuzix image stored at flash offset
+# 1 MB.  The default boot probe then falls through to FUZIX.IMG or a .hex on
+# the SD card (e.g. zeal.hex).  The flash image itself is left untouched.
+option(Z80NEO_NO_FUZIX_FLASH "Ignore the Fuzix image in Pico flash at boot" ON)
+if(Z80NEO_NO_FUZIX_FLASH)
+  target_compile_definitions(z80neo PRIVATE Z80NEO_NO_FUZIX_FLASH=1)
 endif()
 
 # pull in common dependencies
@@ -59,6 +72,8 @@ target_link_libraries(z80neo
  hardware_spi
  hardware_uart
 	 hardware_irq
+	 hardware_flash
+	 pico_flash
 	 hardware_pio
 	 hardware_resets
  hardware_pll

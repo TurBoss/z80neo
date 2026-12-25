@@ -41,7 +41,9 @@ lo:
 static inline void z80clock_program_init(PIO pio, unsigned int sm,
                                           unsigned int offset,
                                           float freq_hz, float duty,
-                                          unsigned int pin) {
+                                          unsigned int pin,
+                                          float *actual_hz,
+                                          uint32_t *prime_word) {
     pio_sm_config c = z80clock_program_get_default_config(offset);
     sm_config_set_set_pins(&c, pin, 1);          // SET base = pin, 1 pin
     sm_config_set_out_shift(&c, true, false, 0); // shift right, no autopull
@@ -53,26 +55,39 @@ static inline void z80clock_program_init(PIO pio, unsigned int sm,
 
     uint32_t sys_hz = clock_get_hz(clk_sys);
 
-    // Most PIO cycles we can spend per Z80 period without needing a divider < 1.
+    // Loop-count span: enough cycles for duty resolution, but never more than
+    // the period can hold.  Each phase then costs its count + 3 fixed cycles
+    // (mov/set-pins and the extra iteration of jmp x--), so the real period is
+    // this span + 6 and the divider is chosen against that — dividing by the
+    // span alone made the clock run fast.
     uint32_t max_total = (uint32_t)((float)sys_hz / freq_hz);
     uint32_t total = 256;                         // ~0.4% duty resolution
     if (total > max_total) total = max_total;
     if (total < 6) total = 6;
 
-    // Phase lengths in PIO cycles (each phase has 3 fixed cycles of overhead).
     uint32_t hi = (uint32_t)(duty * (float)total + 0.5f);
-    uint32_t lo = total - hi;
     if (hi < 3) hi = 3;
+    uint32_t lo = total - hi;
     if (lo < 3) lo = 3;
     total = hi + lo;
 
-    float div = (float)sys_hz / (freq_hz * (float)total);
+    uint32_t period = total + 6;
+    float div = (float)sys_hz / (freq_hz * (float)period);
     if (div < 1.0f) div = 1.0f;
     sm_config_set_clkdiv(&c, div);
 
+    // Report what the divider can actually deliver: the SM divider has integer
+    // granularity and cannot go below 1, so the top speed codes all collapse to
+    // sys_hz / 48 (~3.1 MHz at 150 MHz) and 3.5 MHz is not reachable.
+    if (actual_hz)
+        *actual_hz = (float)sys_hz / (div * (float)period);
+
     pio_sm_init(pio, sm, offset, &c);
     // Load the per-phase loop counts once; the program keeps them in ISR/Y.
-    pio_sm_put(pio, sm, ((uint32_t)(lo - 3) << 16) | ((hi - 3) & 0xFFFFu));
+    uint32_t word = ((uint32_t)(lo - 3) << 16) | ((hi - 3) & 0xFFFFu);
+    pio_sm_put(pio, sm, word);
     pio_sm_set_enabled(pio, sm, true);
+    if (prime_word)
+        *prime_word = word;
 }
 %}
