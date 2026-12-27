@@ -5,7 +5,7 @@
 	(uuid "e9ff7a56-a675-564a-8fea-6f5d65d72a7a")
 	(paper "A3")
 	(lib_symbols
-	(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -718,7 +718,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Device:C_Small"
+		(symbol "Device:C_Small"
 			(pin_numbers
 				(hide yes)
 			)
@@ -874,7 +874,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Device:Polyfuse"
+		(symbol "Device:Polyfuse"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1039,148 +1039,148 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Device:R_Small"
-				(pin_numbers
-					(hide yes)
-				)
-				(pin_names
-					(offset 0.254)
-					(hide yes)
-				)
-				(exclude_from_sim no)
-				(in_bom yes)
-				(on_board yes)
-				(in_pos_files yes)
-				(duplicate_pin_numbers_are_jumpers no)
-				(property "Reference" "R"
-					(at 0 0 90)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.016 1.016)
-						)
-					)
-				)
-				(property "Value" "R_Small"
-					(at 1.778 0 90)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Footprint" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Datasheet" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Description" "Resistor, small symbol"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_keywords" "R resistor"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_fp_filters" "R_*"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(symbol "R_Small_0_1"
-					(rectangle
-						(start -0.762 1.778)
-						(end 0.762 -1.778)
-						(stroke
-							(width 0.2032)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-				)
-				(symbol "R_Small_1_1"
-					(pin passive line
-						(at 0 2.54 270)
-						(length 0.762)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "1"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-					(pin passive line
-						(at 0 -2.54 90)
-						(length 0.762)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "2"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-				)
-				(embedded_fonts no)
+		(symbol "Device:R_Small"
+			(pin_numbers
+				(hide yes)
 			)
-	(symbol "Power_Protection:USBLC6-2P6"
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.016 1.016)
+					)
+				)
+			)
+			(property "Value" "R_Small"
+				(at 1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_0_1"
+				(rectangle
+					(start -0.762 1.778)
+					(end 0.762 -1.778)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Power_Protection:USBLC6-2P6"
 			(pin_names
 				(hide yes)
 			)
@@ -1643,7 +1643,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Regulator_Linear:MCP1703Ax-330xxDB"
+		(symbol "Regulator_Linear:MCP1703Ax-330xxDB"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1799,7 +1799,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "power:+3V3"
+		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1938,7 +1938,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "power:+5V"
+		(symbol "power:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -2077,7 +2077,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "power:GND"
+		(symbol "power:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -2192,7 +2192,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "power:PWR_FLAG"
+		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -2308,420 +2308,1093 @@
 			(embedded_fonts no)
 		)
 	)
-	(symbol
-		(lib_id "Regulator_Linear:MCP1703Ax-330xxDB")
-		(at 312.42 105.41 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "acecb056-67da-5f02-8587-dd629c74167c")
-		(property "Reference" "U14" (at 312.42 97.41 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "MCP1703A-3302 (+5V->+3V3)" (at 312.42 113.41 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2" (at 312.42 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "50c185b3-b8a0-4343-8567-3aaa549e9a76"))
-		(pin "2" (uuid "df04a1ab-d099-41c9-9d15-7ca47124ca8c"))
-		(pin "3" (uuid "92d2d9e7-5a25-44e8-a40b-f0b8d01c6c59"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "U14")
-					(unit 1)
+	(no_connect
+		(at 114.3 135.89)
+		(uuid "4884a125-a79c-4f5d-8f06-895315096bba")
+	)
+	(no_connect
+		(at 114.3 133.35)
+		(uuid "913bf3f5-8f44-4df8-9031-8c1231f71d07")
+	)
+	(wire
+		(pts
+			(xy 185.42 173.99) (xy 185.42 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "141d19cb-094a-4208-8fd9-7535727a2ef9")
+	)
+	(wire
+		(pts
+			(xy 99.06 143.51) (xy 99.06 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d56fc98-bf5a-43ad-b760-c8b5dba13b7d")
+	)
+	(wire
+		(pts
+			(xy 186.69 120.65) (xy 181.61 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2520f14d-bb24-4e50-a177-cb61b63aa1f5")
+	)
+	(wire
+		(pts
+			(xy 114.3 125.73) (xy 119.38 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "270ecbfc-27b5-48d1-9cfe-ebce99a772c9")
+	)
+	(wire
+		(pts
+			(xy 267.97 118.11) (xy 267.97 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b5f61a0-aca5-417c-bf68-3f35c41b31b5")
+	)
+	(wire
+		(pts
+			(xy 320.04 105.41) (xy 325.12 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "310535df-71b9-4465-b209-aebd818a8b97")
+	)
+	(wire
+		(pts
+			(xy 226.06 118.11) (xy 226.06 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "359f5adf-8bb2-45c4-8bcd-8f7e6ddc3e92")
+	)
+	(wire
+		(pts
+			(xy 196.85 120.65) (xy 201.93 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "379549b3-6755-43a6-8857-b093cc20517d")
+	)
+	(wire
+		(pts
+			(xy 152.4 173.99) (xy 152.4 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "418251dd-e519-4b8e-adae-09a7b8b39bfa")
+	)
+	(wire
+		(pts
+			(xy 304.8 105.41) (xy 299.72 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "422986ef-1e66-4ac8-bead-230ca27608c0")
+	)
+	(wire
+		(pts
+			(xy 240.03 113.03) (xy 240.03 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b604747-d67a-44f1-ad46-4e9db464c62e")
+	)
+	(wire
+		(pts
+			(xy 191.77 125.73) (xy 191.77 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "526e18d8-95cf-4fe4-90f6-da90959289dd")
+	)
+	(wire
+		(pts
+			(xy 254 113.03) (xy 254 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "592b8d91-cf62-4d6d-9d05-bdfd1b78bb17")
+	)
+	(wire
+		(pts
+			(xy 157.48 120.65) (xy 157.48 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5995c58b-d630-40c5-a207-2094ca9d82f6")
+	)
+	(wire
+		(pts
+			(xy 114.3 118.11) (xy 119.38 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5dc1539c-4d5c-4632-82eb-f895eb869ff7")
+	)
+	(wire
+		(pts
+			(xy 196.85 118.11) (xy 201.93 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6941a54a-a364-475b-a4a2-28e771e98f86")
+	)
+	(wire
+		(pts
+			(xy 91.44 143.51) (xy 91.44 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6993534c-7467-4bd3-893b-b9e76caf2b18")
+	)
+	(wire
+		(pts
+			(xy 254 118.11) (xy 254 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b3afa4a-8c0c-4d79-8240-c7007c5d4b93")
+	)
+	(wire
+		(pts
+			(xy 114.3 110.49) (xy 119.38 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86610407-082b-4193-8d82-e5cadb086724")
+	)
+	(wire
+		(pts
+			(xy 191.77 113.03) (xy 191.77 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92b41540-a391-4d02-bbf7-b0de9f623586")
+	)
+	(wire
+		(pts
+			(xy 157.48 125.73) (xy 157.48 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99064fba-592d-45cf-a20a-9a7029adc62d")
+	)
+	(wire
+		(pts
+			(xy 114.3 113.03) (xy 119.38 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c8e20ef-dd42-4cf6-b1a9-ee40229cc283")
+	)
+	(wire
+		(pts
+			(xy 143.51 120.65) (xy 143.51 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae7c1a3a-2b08-4aac-8b59-d9ec59049f71")
+	)
+	(wire
+		(pts
+			(xy 114.3 123.19) (xy 119.38 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af90aa40-4919-4372-92d9-5801cb46df8f")
+	)
+	(wire
+		(pts
+			(xy 281.94 113.03) (xy 281.94 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b950c022-3471-42bf-b8f0-e4c6dae9a086")
+	)
+	(wire
+		(pts
+			(xy 88.9 173.99) (xy 88.9 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba352c9c-a583-476a-9901-29f2be2ce307")
+	)
+	(wire
+		(pts
+			(xy 281.94 118.11) (xy 281.94 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfa990dc-1cce-4f20-9876-01364b8b7d86")
+	)
+	(wire
+		(pts
+			(xy 226.06 125.73) (xy 226.06 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc110a8f-98fd-4cdf-afab-faacea52bca8")
+	)
+	(wire
+		(pts
+			(xy 114.3 105.41) (xy 119.38 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d49fc97e-7757-40a7-83a1-b73edf8de6c5")
+	)
+	(wire
+		(pts
+			(xy 114.3 120.65) (xy 119.38 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddb963f8-47fe-4aae-b483-a0ef8f3588b9")
+	)
+	(wire
+		(pts
+			(xy 143.51 125.73) (xy 143.51 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dea9a1b9-d441-4b4e-9f0e-ddbcfcf1565c")
+	)
+	(wire
+		(pts
+			(xy 312.42 113.03) (xy 312.42 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1dfec88-3654-44f8-b611-53a60caa1fa5")
+	)
+	(wire
+		(pts
+			(xy 120.65 173.99) (xy 120.65 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2d4d624-6926-424a-81e2-0832e7eebe6e")
+	)
+	(wire
+		(pts
+			(xy 217.17 173.99) (xy 217.17 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e407f278-5254-41c8-96c3-99ed5af69f18")
+	)
+	(wire
+		(pts
+			(xy 240.03 118.11) (xy 240.03 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2c600b0-a6d4-486d-bf79-e56905f9fc01")
+	)
+	(wire
+		(pts
+			(xy 186.69 118.11) (xy 181.61 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe6b7008-9d87-4c58-85e9-24b70c182cf7")
+	)
+	(wire
+		(pts
+			(xy 267.97 113.03) (xy 267.97 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff20e776-e257-4a84-bd2d-6e065ebd52fe")
+	)
+	(global_label "VBUS_RAW"
+		(shape passive)
+		(at 226.06 113.03 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "022879ad-032d-4468-8357-756bf122c43c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 226.06 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
-		(at 99.06 120.65 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6d096818-5eb2-50da-bfa1-b6f8aaa00cad")
-		(property "Reference" "J7" (at 99.06 112.65 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "USB-C (power + D+/D-)" (at 99.06 128.65 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4085" (at 99.06 120.65 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "A1" (uuid "4d98d130-93f4-432c-a010-401acb8fe628"))
-		(pin "A4" (uuid "1552ba39-cae2-43e2-88ed-a9576279ea36"))
-		(pin "A5" (uuid "34682d43-db07-46d4-bba5-10a031e6ca75"))
-		(pin "A6" (uuid "9b3ea83e-04f9-4470-b0be-e484de2adb00"))
-		(pin "A7" (uuid "591196ce-aea3-40e2-81f7-7379b12620ff"))
-		(pin "A8" (uuid "a73936ae-4e93-4714-b3da-3361198eb2bd"))
-		(pin "A9" (uuid "273a963b-4a1f-441a-9957-3f4037c2e2a8"))
-		(pin "B1" (uuid "70102ed4-c07d-43d9-b6c4-be1b71892f53"))
-		(pin "B4" (uuid "1733f63b-dd07-4dba-98a5-bbe61616ee61"))
-		(pin "B5" (uuid "d820de6a-f178-4fbb-9da8-85db376492aa"))
-		(pin "B6" (uuid "3f915bb3-a661-4f87-9acc-ca9d0a8c56ec"))
-		(pin "B7" (uuid "9f1c4cfa-815e-42b9-ad3b-ed8c8e829484"))
-		(pin "B8" (uuid "0eba3fd9-7302-4dbf-8488-4a26d228b17c"))
-		(pin "B9" (uuid "47ef943a-2750-4de7-9eb0-f6c8047cd7ae"))
-		(pin "SH" (uuid "5ff830ff-0709-4f3b-afb9-8d167703868c"))
-		(pin "A12" (uuid "abf36018-e4dc-4bf1-b2e0-0a1fca0f7a5c"))
-		(pin "B12" (uuid "9178ecbf-64f2-485b-8c8b-4e4b8f8a412c"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "J7")
-					(unit 1)
+	(global_label "+1V1"
+		(shape passive)
+		(at 185.42 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0689a487-357a-4f17-ab5f-2675e49cb9a0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Power_Protection:USBLC6-2P6")
-		(at 191.77 118.11 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "52d0d23e-06ce-5b0c-b539-dc4bbb766dae")
-		(property "Reference" "U15" (at 191.77 110.11 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "USBLC6-2P6 (USB ESD)" (at 191.77 126.11 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 191.77 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "affeca0b-0185-41fe-83f7-4511f0c9e2f8"))
-		(pin "2" (uuid "9268b3fa-f4f4-41dc-8089-0a9cf6ffe3b4"))
-		(pin "3" (uuid "c5aa08e6-4c31-41b5-9cc3-00bdb7beacab"))
-		(pin "4" (uuid "119f7d8e-e6b3-4590-b3b1-c3832b22789e"))
-		(pin "5" (uuid "9db045bc-1789-42b3-9588-efd0af14d929"))
-		(pin "6" (uuid "90e3c6d3-67d8-4ca2-a822-45e18722eb92"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "U15")
-					(unit 1)
+	(global_label "+3V3"
+		(shape passive)
+		(at 325.12 105.41 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0b22cb3b-afde-4300-ab26-94a57fede182")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 226.06 121.92 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3da878c9-1dad-5f7a-8479-eb56fa692569")
-		(property "Reference" "F1" (at 226.06 113.92 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "500mA hold" (at 226.06 129.92 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric" (at 226.06 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "44303c7b-6f3d-4f55-9993-987914d67a5a"))
-		(pin "2" (uuid "f8201b50-e9ec-4a85-839b-5ca137639fad"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "F1")
-					(unit 1)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 157.48 130.81 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0b800741-e3af-440c-a4ef-7da8eaa5e375")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 157.48 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 240.03 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "444ec19f-aff1-5d22-8665-5eb62905d412")
-		(property "Reference" "R5" (at 240.03 107.57 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "5.1k" (at 240.03 123.57 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 240.03 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "d09730e9-501e-425a-a8cb-a786bc157498"))
-		(pin "2" (uuid "5fbb2ba0-08cd-48d4-a38d-d7f07f2f0ca2"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "R5")
-					(unit 1)
+	(global_label "VBUS_RAW"
+		(shape passive)
+		(at 119.38 105.41 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "10446452-477f-4d4f-a107-97ca61ce6bcb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 143.51 123.19 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dc885a08-3161-5dd7-b34e-c61172e1c85d")
-		(property "Reference" "R6" (at 143.51 115.19 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "27R" (at 143.51 131.19 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 143.51 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "9a41dc07-7118-43be-8117-54d8b1e690ef"))
-		(pin "2" (uuid "8b5bd36f-2d11-4531-8f40-be2c5d798cca"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "R6")
-					(unit 1)
+	(global_label "+5V"
+		(shape passive)
+		(at 191.77 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "12459f34-baac-407c-ae86-3d49b329a4df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 157.48 123.19 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "52e232ec-4888-5309-b2b4-ec24f55a9499")
-		(property "Reference" "R7" (at 157.48 115.19 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "27R" (at 157.48 131.19 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 157.48 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "d4c93da4-e92b-44e9-8837-0f051cd9d8e8"))
-		(pin "2" (uuid "ab07edd5-9f36-4579-9af0-3fdb5aed0b30"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "R7")
-					(unit 1)
+	(global_label "USB_CONN_DP"
+		(shape passive)
+		(at 119.38 125.73 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1bffe965-b0a5-40d2-a5d5-1d21bc35f6cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 254 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d654ff93-588f-5eed-91bd-f57791b832b1")
-		(property "Reference" "R10" (at 254 107.57 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "5.1k" (at 254 123.57 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 254 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "a18f358c-3480-443e-95cf-879c84813761"))
-		(pin "2" (uuid "16155582-45f4-47b3-8f17-fea58000fa03"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "R10")
-					(unit 1)
+	(global_label "CC2"
+		(shape passive)
+		(at 240.03 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "249eccc8-cefa-4443-9899-aa8b4855b4d9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 240.03 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 267.97 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8d0869d8-c5bb-5f58-b8d8-66f59964a5c2")
-		(property "Reference" "C38" (at 267.97 107.57 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "100nF" (at 267.97 123.57 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 267.97 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "9407bbcc-6297-41e4-8cff-5a25e37b1b1e"))
-		(pin "2" (uuid "105bda6e-717b-4473-82c0-043b117da2de"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "C38")
-					(unit 1)
+	(global_label "VBUS_RAW"
+		(shape passive)
+		(at 119.38 105.41 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "25d717c5-65e4-495b-9175-20a5dac0d910")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 281.94 115.57 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ecf9d31c-7c6d-5906-bfba-67965329d15d")
-		(property "Reference" "C43" (at 281.94 107.57 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "10uF" (at 281.94 123.57 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 281.94 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "e79f5208-ce20-43f1-9e3b-a23b3c36bb4b"))
-		(pin "2" (uuid "c69bf3a1-b04a-4350-8dda-e376f302a5a2"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "C43")
-					(unit 1)
+	(global_label "+5V"
+		(shape passive)
+		(at 120.65 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2c92dd72-5797-4577-8264-82d848ca8ec6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 88.9 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "98de7dd0-b70e-432c-937e-8fa7f76eaf2c")
-		(property "Reference" "#PWR01" (at 88.9 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "+3V3" (at 88.9 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "df2c21a0-52b6-4258-a4c3-c4842158ee9b"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWR01")
-					(unit 1)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 143.51 130.81 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2e6576bd-f400-461f-aab1-8a4d4d00ae54")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 143.51 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 120.65 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c2d27c92-255b-4181-80ef-f0239f1c83b8")
-		(property "Reference" "#PWR02" (at 120.65 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "+5V" (at 120.65 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a1f86632-63c1-4a3e-9b4f-60917963caa7"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWR02")
-					(unit 1)
+	(global_label "+5V"
+		(shape passive)
+		(at 281.94 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "31557260-3b56-4100-a784-16e3fd5efd4d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 281.94 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 152.4 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c02d27a9-038c-4d08-b4a4-c50921b57b5c")
-		(property "Reference" "#PWR03" (at 152.4 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 152.4 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "b0b662f4-620f-4567-b311-4b5b52b1de4c"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWR03")
-					(unit 1)
+	(global_label "USB_CONN_DM"
+		(shape passive)
+		(at 119.38 120.65 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3a31a89d-3a19-4461-9d78-9fd132975d97")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 120.65 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dbacc0ea-3e2d-403e-acfd-77520dee2cb7")
-		(property "Reference" "#FLG02" (at 120.65 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "+5V" (at 120.65 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "24381b21-5376-450b-b026-7d91c71d1260"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#FLG02")
-					(unit 1)
+	(global_label "USB_CONN_DM"
+		(shape passive)
+		(at 181.61 118.11 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "448fddc0-7b1d-4712-93e6-9f071a7350b9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 181.61 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 152.4 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5f534853-ead3-42be-8642-f41bf8cadb45")
-		(property "Reference" "#FLG03" (at 152.4 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 152.4 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "d6c18609-685e-4e90-864f-f096993cd6dd"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#FLG03")
-					(unit 1)
+	(global_label "VBUS_RAW"
+		(shape passive)
+		(at 119.38 105.41 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "48eab23e-02e4-4949-a9fb-c137987a0a55")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 185.42 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d7cf18ba-2095-4c6b-b55e-4feb14670abe")
-		(property "Reference" "#FLG04" (at 185.42 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "+1V1" (at 185.42 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "0d3674fa-ddf7-4ff8-a98f-3a5ad7047b88"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#FLG04")
-					(unit 1)
+	(global_label "CC1"
+		(shape passive)
+		(at 119.38 110.49 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4afc7550-782e-4dbc-bfc5-e6d7241f7ec4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 217.17 173.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "69658f84-0a47-414d-96d3-48226358e168")
-		(property "Reference" "#FLG05" (at 217.17 170.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "VREG_AVDD" (at 217.17 176.99 0) (effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "0bca5e95-1202-4f8a-a13e-15e03fc8fbcd"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#FLG05")
-					(unit 1)
+	(global_label "USB_CONN_DP"
+		(shape passive)
+		(at 201.93 120.65 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5847306b-9f44-4109-94c7-9228721a85c9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.93 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 312.42 118.11 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b98f50e5-1b27-4f9e-8d32-2e667d2eab68")
-		(property "Reference" "#PWRG34" (at 312.42 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 312.42 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "85d8ea63-9733-49c2-9b8f-fe2311c524ad"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG34")
-					(unit 1)
+	(global_label "USB_CONN_DP"
+		(shape passive)
+		(at 181.61 120.65 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5b692a1e-1208-4ff6-8f95-dbacbe25894e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 181.61 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 299.72 105.41 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "661cb4c6-74ad-4fd7-9ecd-e392f410c0e4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 299.72 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_CONN_DP"
+		(shape passive)
+		(at 157.48 115.57 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "70e1b4da-eca2-49af-a1b8-a259b6e458f2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 157.48 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VREG_AVDD"
+		(shape passive)
+		(at 217.17 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7c403691-c2d7-4068-9407-920aa043b2bf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 217.17 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 267.97 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "896108bd-0919-413c-9ac6-90ed9819132a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 267.97 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_CONN_DM"
+		(shape passive)
+		(at 143.51 115.57 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8e75e87f-8c10-422a-90e4-609669ac9fa7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 143.51 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 254 107.95 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9354f3dd-1edb-4a26-924b-15218789a29a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_CONN_DP"
+		(shape passive)
+		(at 119.38 123.19 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ab5084bd-0143-4803-b4e7-e6e22b10f47b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_CONN_DM"
+		(shape passive)
+		(at 119.38 118.11 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "af37cf33-8a8b-4653-ad6a-68c2964f1954")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 226.06 130.81 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b112b7bb-047b-4768-b7ee-43d04dc15b92")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 226.06 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_CONN_DM"
+		(shape passive)
+		(at 201.93 118.11 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ba9c4feb-84ff-442b-82f9-d8cad9d8ee15")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 201.93 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CC2"
+		(shape passive)
+		(at 119.38 113.03 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d557a6e2-c906-4461-a0c8-31cf651f0995")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 88.9 179.07 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d78ffca4-bfaf-47eb-ae94-cb065ac55510")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 88.9 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VBUS_RAW"
+		(shape passive)
+		(at 119.38 105.41 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e18a69be-9c4f-4788-b5cf-181efc3731eb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2730,14 +3403,68 @@
 		(lib_id "power:GND")
 		(at 99.06 148.59 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "081a5cc2-d7e1-48d2-b61e-457eae1f7e5d")
-		(property "Reference" "#PWRG35" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "ee571d65-5afa-4cfc-b796-5ac964271887"))
+		(property "Reference" "#PWRG35"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee571d65-5afa-4cfc-b796-5ac964271887")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
@@ -2751,14 +3478,68 @@
 		(lib_id "power:GND")
 		(at 99.06 148.59 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "27e30194-dffd-4fa7-8cc1-809db755d453")
-		(property "Reference" "#PWRG36" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "4f6a2d69-21a1-425f-93e7-de6f0916e909"))
+		(property "Reference" "#PWRG36"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4f6a2d69-21a1-425f-93e7-de6f0916e909")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
@@ -2769,105 +3550,154 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 99.06 148.59 0)
+		(lib_id "Device:Polyfuse")
+		(at 226.06 121.92 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
-		(uuid "a55aaa1a-737d-4cb0-82c6-87ec845c815e")
-		(property "Reference" "#PWRG37" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "0a9ba6df-458f-4e0b-ab33-fff3f318a951"))
+		(uuid "3da878c9-1dad-5f7a-8479-eb56fa692569")
+		(property "Reference" "F1"
+			(at 226.06 113.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "500mA hold"
+			(at 226.06 129.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 226.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "44303c7b-6f3d-4f55-9993-987914d67a5a")
+		)
+		(pin "2"
+			(uuid "f8201b50-e9ec-4a85-839b-5ca137639fad")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG37")
+					(reference "F1")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 99.06 148.59 0)
+		(lib_id "Device:R_Small")
+		(at 240.03 115.57 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
-		(uuid "805f42a0-620b-4c2a-a36f-115f725a09a3")
-		(property "Reference" "#PWRG38" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 99.06 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "0e3cdbba-b417-45ea-a0f5-de0067460362"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG38")
-					(unit 1)
+		(uuid "444ec19f-aff1-5d22-8665-5eb62905d412")
+		(property "Reference" "R5"
+			(at 240.03 107.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 91.44 148.59 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "50497b0b-42da-4966-baf5-0cd45188f3cd")
-		(property "Reference" "#PWRG39" (at 91.44 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 91.44 148.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "dcfa00d5-9705-4800-8aed-5a100fbf8a33"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG39")
-					(unit 1)
+		(property "Value" "5.1k"
+			(at 240.03 123.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 191.77 130.81 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7f9df48e-0baf-4a1b-8f7a-b230909f9248")
-		(property "Reference" "#PWRG40" (at 191.77 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 191.77 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "f1fd4c18-3c56-41af-817d-0ed3b18bdfb6"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG40")
-					(unit 1)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 240.03 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 240.03 123.19 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4a56e258-e99d-4e2a-b767-094631458542")
-		(property "Reference" "#PWRG41" (at 240.03 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 240.03 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "f9542365-f7b7-480e-8999-41fd0858a29f"))
+		(property "Datasheet" ""
+			(at 240.03 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d09730e9-501e-425a-a8cb-a786bc157498")
+		)
+		(pin "2"
+			(uuid "5fbb2ba0-08cd-48d4-a38d-d7f07f2f0ca2")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG41")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -2877,14 +3707,68 @@
 		(lib_id "power:GND")
 		(at 254 123.19 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "49000446-80e3-4de7-8941-752ae63d5b98")
-		(property "Reference" "#PWRG42" (at 254 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 254 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "9774c8ef-2cdb-4d70-b82b-2eaaad248a38"))
+		(property "Reference" "#PWRG42"
+			(at 254 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 254 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9774c8ef-2cdb-4d70-b82b-2eaaad248a38")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
@@ -2896,16 +3780,731 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 267.97 123.19 0)
+		(at 240.03 123.19 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a56e258-e99d-4e2a-b767-094631458542")
+		(property "Reference" "#PWRG41"
+			(at 240.03 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 240.03 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f9542365-f7b7-480e-8999-41fd0858a29f")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 91.44 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "50497b0b-42da-4966-baf5-0cd45188f3cd")
+		(property "Reference" "#PWRG39"
+			(at 91.44 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dcfa00d5-9705-4800-8aed-5a100fbf8a33")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Protection:USBLC6-2P6")
+		(at 191.77 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52d0d23e-06ce-5b0c-b539-dc4bbb766dae")
+		(property "Reference" "U15"
+			(at 191.77 110.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USBLC6-2P6 (USB ESD)"
+			(at 191.77 126.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 191.77 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 191.77 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "affeca0b-0185-41fe-83f7-4511f0c9e2f8")
+		)
+		(pin "2"
+			(uuid "9268b3fa-f4f4-41dc-8089-0a9cf6ffe3b4")
+		)
+		(pin "3"
+			(uuid "c5aa08e6-4c31-41b5-9cc3-00bdb7beacab")
+		)
+		(pin "4"
+			(uuid "119f7d8e-e6b3-4590-b3b1-c3832b22789e")
+		)
+		(pin "5"
+			(uuid "9db045bc-1789-42b3-9588-efd0af14d929")
+		)
+		(pin "6"
+			(uuid "90e3c6d3-67d8-4ca2-a822-45e18722eb92")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "U15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 157.48 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52e232ec-4888-5309-b2b4-ec24f55a9499")
+		(property "Reference" "R7"
+			(at 157.48 115.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "27R"
+			(at 157.48 131.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 157.48 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d4c93da4-e92b-44e9-8837-0f051cd9d8e8")
+		)
+		(pin "2"
+			(uuid "ab07edd5-9f36-4579-9af0-3fdb5aed0b30")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 152.4 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f534853-ead3-42be-8642-f41bf8cadb45")
+		(property "Reference" "#FLG03"
+			(at 152.4 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6c18609-685e-4e90-864f-f096993cd6dd")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 281.94 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68a0eb89-ef92-42d7-8ed8-edebe6a6163f")
+		(property "Reference" "#PWRG44"
+			(at 281.94 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 281.94 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6ca615a-6a4d-4561-9903-1c656e338cc5")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 217.17 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "69658f84-0a47-414d-96d3-48226358e168")
+		(property "Reference" "#FLG05"
+			(at 217.17 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VREG_AVDD"
+			(at 217.17 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 217.17 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 217.17 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0bca5e95-1202-4f8a-a13e-15e03fc8fbcd")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(at 99.06 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d096818-5eb2-50da-bfa1-b6f8aaa00cad")
+		(property "Reference" "J7"
+			(at 99.06 112.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB-C (power + D+/D-)"
+			(at 99.06 128.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4085"
+			(at 99.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "A1"
+			(uuid "4d98d130-93f4-432c-a010-401acb8fe628")
+		)
+		(pin "A4"
+			(uuid "1552ba39-cae2-43e2-88ed-a9576279ea36")
+		)
+		(pin "A5"
+			(uuid "34682d43-db07-46d4-bba5-10a031e6ca75")
+		)
+		(pin "A6"
+			(uuid "9b3ea83e-04f9-4470-b0be-e484de2adb00")
+		)
+		(pin "A7"
+			(uuid "591196ce-aea3-40e2-81f7-7379b12620ff")
+		)
+		(pin "A8"
+			(uuid "a73936ae-4e93-4714-b3da-3361198eb2bd")
+		)
+		(pin "A9"
+			(uuid "273a963b-4a1f-441a-9957-3f4037c2e2a8")
+		)
+		(pin "B1"
+			(uuid "70102ed4-c07d-43d9-b6c4-be1b71892f53")
+		)
+		(pin "B4"
+			(uuid "1733f63b-dd07-4dba-98a5-bbe61616ee61")
+		)
+		(pin "B5"
+			(uuid "d820de6a-f178-4fbb-9da8-85db376492aa")
+		)
+		(pin "B6"
+			(uuid "3f915bb3-a661-4f87-9acc-ca9d0a8c56ec")
+		)
+		(pin "B7"
+			(uuid "9f1c4cfa-815e-42b9-ad3b-ed8c8e829484")
+		)
+		(pin "B8"
+			(uuid "0eba3fd9-7302-4dbf-8488-4a26d228b17c")
+		)
+		(pin "B9"
+			(uuid "47ef943a-2750-4de7-9eb0-f6c8047cd7ae")
+		)
+		(pin "SH"
+			(uuid "5ff830ff-0709-4f3b-afb9-8d167703868c")
+		)
+		(pin "A12"
+			(uuid "abf36018-e4dc-4bf1-b2e0-0a1fca0f7a5c")
+		)
+		(pin "B12"
+			(uuid "9178ecbf-64f2-485b-8c8b-4e4b8f8a412c")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 267.97 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "76a5544f-3e26-4578-b4a4-089ebdac3b09")
-		(property "Reference" "#PWRG43" (at 267.97 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 267.97 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "e3d53771-7c94-4266-b848-a7b10da81e5c"))
+		(property "Reference" "#PWRG43"
+			(at 267.97 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 267.97 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 267.97 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 267.97 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3d53771-7c94-4266-b848-a7b10da81e5c")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
@@ -2917,37 +4516,70 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 281.94 123.19 0)
+		(at 152.4 168.91 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
-		(uuid "68a0eb89-ef92-42d7-8ed8-edebe6a6163f")
-		(property "Reference" "#PWRG44" (at 281.94 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 281.94 123.19 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "c6ca615a-6a4d-4561-9903-1c656e338cc5"))
-		(instances
-			(project "z80neo_from_code"
-				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
-					(reference "#PWRG44")
-					(unit 1)
+		(uuid "79bdc4cc-ff20-41e7-964f-4ba80b62260a")
+		(property "Reference" "#PWRG45"
+			(at 152.4 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 152.4 168.91 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "79bdc4cc-ff20-41e7-964f-4ba80b62260a")
-		(property "Reference" "#PWRG45" (at 152.4 168.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 152.4 168.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "ed8473c1-5a40-4f93-a10d-cc38f1184196"))
+		(property "Value" "GND"
+			(at 152.4 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed8473c1-5a40-4f93-a10d-cc38f1184196")
+		)
 		(instances
 			(project "z80neo_from_code"
 				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
@@ -2957,80 +4589,1062 @@
 			)
 		)
 	)
-	(wire (pts (xy 304.8 105.41) (xy 299.72 105.41)) (stroke (width 0) (type default)) (uuid "422986ef-1e66-4ac8-bead-230ca27608c0"))
-	(wire (pts (xy 312.42 113.03) (xy 312.42 118.11)) (stroke (width 0) (type default)) (uuid "e1dfec88-3654-44f8-b611-53a60caa1fa5"))
-	(wire (pts (xy 320.04 105.41) (xy 325.12 105.41)) (stroke (width 0) (type default)) (uuid "310535df-71b9-4465-b209-aebd818a8b97"))
-	(wire (pts (xy 99.06 143.51) (xy 99.06 148.59)) (stroke (width 0) (type default)) (uuid "81e07226-c9a6-4e40-b452-fbc1e54baf60"))
-	(wire (pts (xy 114.3 105.41) (xy 119.38 105.41)) (stroke (width 0) (type default)) (uuid "5591deaa-0d43-478b-84b7-740f4ba2bbef"))
-	(wire (pts (xy 114.3 110.49) (xy 119.38 110.49)) (stroke (width 0) (type default)) (uuid "86610407-082b-4193-8d82-e5cadb086724"))
-	(wire (pts (xy 114.3 123.19) (xy 119.38 123.19)) (stroke (width 0) (type default)) (uuid "af90aa40-4919-4372-92d9-5801cb46df8f"))
-	(wire (pts (xy 114.3 118.11) (xy 119.38 118.11)) (stroke (width 0) (type default)) (uuid "5dc1539c-4d5c-4632-82eb-f895eb869ff7"))
-	(wire (pts (xy 114.3 105.41) (xy 119.38 105.41)) (stroke (width 0) (type default)) (uuid "1972c585-f293-481e-a25a-ecfbf4aedc13"))
-	(wire (pts (xy 99.06 143.51) (xy 99.06 148.59)) (stroke (width 0) (type default)) (uuid "5adf3826-7896-46f9-b02e-edb9c3282d13"))
-	(wire (pts (xy 99.06 143.51) (xy 99.06 148.59)) (stroke (width 0) (type default)) (uuid "42c48f59-0bc8-4771-8705-75266b03cb5b"))
-	(wire (pts (xy 114.3 105.41) (xy 119.38 105.41)) (stroke (width 0) (type default)) (uuid "d49fc97e-7757-40a7-83a1-b73edf8de6c5"))
-	(wire (pts (xy 114.3 113.03) (xy 119.38 113.03)) (stroke (width 0) (type default)) (uuid "9c8e20ef-dd42-4cf6-b1a9-ee40229cc283"))
-	(wire (pts (xy 114.3 125.73) (xy 119.38 125.73)) (stroke (width 0) (type default)) (uuid "270ecbfc-27b5-48d1-9cfe-ebce99a772c9"))
-	(wire (pts (xy 114.3 120.65) (xy 119.38 120.65)) (stroke (width 0) (type default)) (uuid "ddb963f8-47fe-4aae-b483-a0ef8f3588b9"))
-	(wire (pts (xy 114.3 105.41) (xy 119.38 105.41)) (stroke (width 0) (type default)) (uuid "cea9b374-cb0f-4482-9a6a-916a1912f859"))
-	(wire (pts (xy 99.06 143.51) (xy 99.06 148.59)) (stroke (width 0) (type default)) (uuid "1d56fc98-bf5a-43ad-b760-c8b5dba13b7d"))
-	(wire (pts (xy 91.44 143.51) (xy 91.44 148.59)) (stroke (width 0) (type default)) (uuid "6993534c-7467-4bd3-893b-b9e76caf2b18"))
-	(wire (pts (xy 186.69 118.11) (xy 181.61 118.11)) (stroke (width 0) (type default)) (uuid "fe6b7008-9d87-4c58-85e9-24b70c182cf7"))
-	(wire (pts (xy 191.77 125.73) (xy 191.77 130.81)) (stroke (width 0) (type default)) (uuid "526e18d8-95cf-4fe4-90f6-da90959289dd"))
-	(wire (pts (xy 186.69 120.65) (xy 181.61 120.65)) (stroke (width 0) (type default)) (uuid "2520f14d-bb24-4e50-a177-cb61b63aa1f5"))
-	(wire (pts (xy 196.85 120.65) (xy 201.93 120.65)) (stroke (width 0) (type default)) (uuid "379549b3-6755-43a6-8857-b093cc20517d"))
-	(wire (pts (xy 191.77 113.03) (xy 191.77 107.95)) (stroke (width 0) (type default)) (uuid "92b41540-a391-4d02-bbf7-b0de9f623586"))
-	(wire (pts (xy 196.85 118.11) (xy 201.93 118.11)) (stroke (width 0) (type default)) (uuid "6941a54a-a364-475b-a4a2-28e771e98f86"))
-	(wire (pts (xy 226.06 118.11) (xy 226.06 113.03)) (stroke (width 0) (type default)) (uuid "359f5adf-8bb2-45c4-8bcd-8f7e6ddc3e92"))
-	(wire (pts (xy 226.06 125.73) (xy 226.06 130.81)) (stroke (width 0) (type default)) (uuid "cc110a8f-98fd-4cdf-afab-faacea52bca8"))
-	(wire (pts (xy 240.03 113.03) (xy 240.03 107.95)) (stroke (width 0) (type default)) (uuid "4b604747-d67a-44f1-ad46-4e9db464c62e"))
-	(wire (pts (xy 240.03 118.11) (xy 240.03 123.19)) (stroke (width 0) (type default)) (uuid "f2c600b0-a6d4-486d-bf79-e56905f9fc01"))
-	(wire (pts (xy 143.51 120.65) (xy 143.51 115.57)) (stroke (width 0) (type default)) (uuid "ae7c1a3a-2b08-4aac-8b59-d9ec59049f71"))
-	(wire (pts (xy 143.51 125.73) (xy 143.51 130.81)) (stroke (width 0) (type default)) (uuid "dea9a1b9-d441-4b4e-9f0e-ddbcfcf1565c"))
-	(wire (pts (xy 157.48 120.65) (xy 157.48 115.57)) (stroke (width 0) (type default)) (uuid "5995c58b-d630-40c5-a207-2094ca9d82f6"))
-	(wire (pts (xy 157.48 125.73) (xy 157.48 130.81)) (stroke (width 0) (type default)) (uuid "99064fba-592d-45cf-a20a-9a7029adc62d"))
-	(wire (pts (xy 254 113.03) (xy 254 107.95)) (stroke (width 0) (type default)) (uuid "592b8d91-cf62-4d6d-9d05-bdfd1b78bb17"))
-	(wire (pts (xy 254 118.11) (xy 254 123.19)) (stroke (width 0) (type default)) (uuid "6b3afa4a-8c0c-4d79-8240-c7007c5d4b93"))
-	(wire (pts (xy 267.97 113.03) (xy 267.97 107.95)) (stroke (width 0) (type default)) (uuid "ff20e776-e257-4a84-bd2d-6e065ebd52fe"))
-	(wire (pts (xy 267.97 118.11) (xy 267.97 123.19)) (stroke (width 0) (type default)) (uuid "2b5f61a0-aca5-417c-bf68-3f35c41b31b5"))
-	(wire (pts (xy 281.94 113.03) (xy 281.94 107.95)) (stroke (width 0) (type default)) (uuid "b950c022-3471-42bf-b8f0-e4c6dae9a086"))
-	(wire (pts (xy 281.94 118.11) (xy 281.94 123.19)) (stroke (width 0) (type default)) (uuid "bfa990dc-1cce-4f20-9876-01364b8b7d86"))
-	(wire (pts (xy 88.9 173.99) (xy 88.9 179.07)) (stroke (width 0) (type default)) (uuid "ba352c9c-a583-476a-9901-29f2be2ce307"))
-	(wire (pts (xy 120.65 173.99) (xy 120.65 179.07)) (stroke (width 0) (type default)) (uuid "e2d4d624-6926-424a-81e2-0832e7eebe6e"))
-	(wire (pts (xy 152.4 173.99) (xy 152.4 168.91)) (stroke (width 0) (type default)) (uuid "418251dd-e519-4b8e-adae-09a7b8b39bfa"))
-	(wire (pts (xy 185.42 173.99) (xy 185.42 179.07)) (stroke (width 0) (type default)) (uuid "141d19cb-094a-4208-8fd9-7535727a2ef9"))
-	(wire (pts (xy 217.17 173.99) (xy 217.17 179.07)) (stroke (width 0) (type default)) (uuid "e407f278-5254-41c8-96c3-99ed5af69f18"))
-	(global_label "+5V" (shape passive) (at 299.72 105.41 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "661cb4c6-74ad-4fd7-9ecd-e392f410c0e4"))
-	(global_label "+3V3" (shape passive) (at 325.12 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0b22cb3b-afde-4300-ab26-94a57fede182"))
-	(global_label "VBUS_RAW" (shape passive) (at 119.38 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "25d717c5-65e4-495b-9175-20a5dac0d910"))
-	(global_label "CC1" (shape passive) (at 119.38 110.49 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4afc7550-782e-4dbc-bfc5-e6d7241f7ec4"))
-	(global_label "USB_CONN_DP" (shape passive) (at 119.38 123.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ab5084bd-0143-4803-b4e7-e6e22b10f47b"))
-	(global_label "USB_CONN_DM" (shape passive) (at 119.38 118.11 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "af37cf33-8a8b-4653-ad6a-68c2964f1954"))
-	(global_label "VBUS_RAW" (shape passive) (at 119.38 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "10446452-477f-4d4f-a107-97ca61ce6bcb"))
-	(global_label "VBUS_RAW" (shape passive) (at 119.38 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e18a69be-9c4f-4788-b5cf-181efc3731eb"))
-	(global_label "CC2" (shape passive) (at 119.38 113.03 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d557a6e2-c906-4461-a0c8-31cf651f0995"))
-	(global_label "USB_CONN_DP" (shape passive) (at 119.38 125.73 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1bffe965-b0a5-40d2-a5d5-1d21bc35f6cb"))
-	(global_label "USB_CONN_DM" (shape passive) (at 119.38 120.65 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3a31a89d-3a19-4461-9d78-9fd132975d97"))
-	(global_label "VBUS_RAW" (shape passive) (at 119.38 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "48eab23e-02e4-4949-a9fb-c137987a0a55"))
-	(global_label "USB_CONN_DM" (shape passive) (at 181.61 118.11 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "448fddc0-7b1d-4712-93e6-9f071a7350b9"))
-	(global_label "USB_CONN_DP" (shape passive) (at 181.61 120.65 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b692a1e-1208-4ff6-8f95-dbacbe25894e"))
-	(global_label "USB_CONN_DP" (shape passive) (at 201.93 120.65 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5847306b-9f44-4109-94c7-9228721a85c9"))
-	(global_label "+5V" (shape passive) (at 191.77 107.95 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "12459f34-baac-407c-ae86-3d49b329a4df"))
-	(global_label "USB_CONN_DM" (shape passive) (at 201.93 118.11 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ba9c4feb-84ff-442b-82f9-d8cad9d8ee15"))
-	(global_label "VBUS_RAW" (shape passive) (at 226.06 113.03 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "022879ad-032d-4468-8357-756bf122c43c"))
-	(global_label "+5V" (shape passive) (at 226.06 130.81 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b112b7bb-047b-4768-b7ee-43d04dc15b92"))
-	(global_label "CC2" (shape passive) (at 240.03 107.95 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "249eccc8-cefa-4443-9899-aa8b4855b4d9"))
-	(global_label "USB_CONN_DM" (shape passive) (at 143.51 115.57 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8e75e87f-8c10-422a-90e4-609669ac9fa7"))
-	(global_label "USB_DM" (shape passive) (at 143.51 130.81 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2e6576bd-f400-461f-aab1-8a4d4d00ae54"))
-	(global_label "USB_CONN_DP" (shape passive) (at 157.48 115.57 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "70e1b4da-eca2-49af-a1b8-a259b6e458f2"))
-	(global_label "USB_DP" (shape passive) (at 157.48 130.81 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0b800741-e3af-440c-a4ef-7da8eaa5e375"))
-	(global_label "CC1" (shape passive) (at 254 107.95 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9354f3dd-1edb-4a26-924b-15218789a29a"))
-	(global_label "+5V" (shape passive) (at 267.97 107.95 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "896108bd-0919-413c-9ac6-90ed9819132a"))
-	(global_label "+5V" (shape passive) (at 281.94 107.95 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "31557260-3b56-4100-a784-16e3fd5efd4d"))
-	(global_label "+3V3" (shape passive) (at 88.9 179.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d78ffca4-bfaf-47eb-ae94-cb065ac55510"))
-	(global_label "+5V" (shape passive) (at 120.65 179.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2c92dd72-5797-4577-8264-82d848ca8ec6"))
-	(global_label "+1V1" (shape passive) (at 185.42 179.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0689a487-357a-4f17-ab5f-2675e49cb9a0"))
-	(global_label "VREG_AVDD" (shape passive) (at 217.17 179.07 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7c403691-c2d7-4068-9407-920aa043b2bf"))
-	(no_connect (at 114.3 133.35) (uuid "913bf3f5-8f44-4df8-9031-8c1231f71d07"))
-	(no_connect (at 114.3 135.89) (uuid "4884a125-a79c-4f5d-8f06-895315096bba"))
+	(symbol
+		(lib_id "power:GND")
+		(at 191.77 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7f9df48e-0baf-4a1b-8f7a-b230909f9248")
+		(property "Reference" "#PWRG40"
+			(at 191.77 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 191.77 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 191.77 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 191.77 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1fd4c18-3c56-41af-817d-0ed3b18bdfb6")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 99.06 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "805f42a0-620b-4c2a-a36f-115f725a09a3")
+		(property "Reference" "#PWRG38"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e3cdbba-b417-45ea-a0f5-de0067460362")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 267.97 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d0869d8-c5bb-5f58-b8d8-66f59964a5c2")
+		(property "Reference" "C38"
+			(at 267.97 107.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 267.97 123.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 267.97 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9407bbcc-6297-41e4-8cff-5a25e37b1b1e")
+		)
+		(pin "2"
+			(uuid "105bda6e-717b-4473-82c0-043b117da2de")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "C38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 88.9 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "98de7dd0-b70e-432c-937e-8fa7f76eaf2c")
+		(property "Reference" "#PWR01"
+			(at 88.9 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 88.9 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df2c21a0-52b6-4258-a4c3-c4842158ee9b")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 99.06 148.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a55aaa1a-737d-4cb0-82c6-87ec845c815e")
+		(property "Reference" "#PWRG37"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0a9ba6df-458f-4e0b-ab33-fff3f318a951")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Regulator_Linear:MCP1703Ax-330xxDB")
+		(at 312.42 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "acecb056-67da-5f02-8587-dd629c74167c")
+		(property "Reference" "U14"
+			(at 312.42 97.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MCP1703A-3302 (+5V->+3V3)"
+			(at 312.42 113.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 312.42 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "50c185b3-b8a0-4343-8567-3aaa549e9a76")
+		)
+		(pin "2"
+			(uuid "df04a1ab-d099-41c9-9d15-7ca47124ca8c")
+		)
+		(pin "3"
+			(uuid "92d2d9e7-5a25-44e8-a40b-f0b8d01c6c59")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "U14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 312.42 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b98f50e5-1b27-4f9e-8d32-2e667d2eab68")
+		(property "Reference" "#PWRG34"
+			(at 312.42 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 312.42 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85d8ea63-9733-49c2-9b8f-fe2311c524ad")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWRG34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c02d27a9-038c-4d08-b4a4-c50921b57b5c")
+		(property "Reference" "#PWR03"
+			(at 152.4 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b0b662f4-620f-4567-b311-4b5b52b1de4c")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 120.65 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c2d27c92-255b-4181-80ef-f0239f1c83b8")
+		(property "Reference" "#PWR02"
+			(at 120.65 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 120.65 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1f86632-63c1-4a3e-9b4f-60917963caa7")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 254 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d654ff93-588f-5eed-91bd-f57791b832b1")
+		(property "Reference" "R10"
+			(at 254 107.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 254 123.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 254 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a18f358c-3480-443e-95cf-879c84813761")
+		)
+		(pin "2"
+			(uuid "16155582-45f4-47b3-8f17-fea58000fa03")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 185.42 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d7cf18ba-2095-4c6b-b55e-4feb14670abe")
+		(property "Reference" "#FLG04"
+			(at 185.42 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+1V1"
+			(at 185.42 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 185.42 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d3674fa-ddf7-4ff8-a98f-3a5ad7047b88")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 120.65 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dbacc0ea-3e2d-403e-acfd-77520dee2cb7")
+		(property "Reference" "#FLG02"
+			(at 120.65 170.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 120.65 176.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "24381b21-5376-450b-b026-7d91c71d1260")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 143.51 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc885a08-3161-5dd7-b34e-c61172e1c85d")
+		(property "Reference" "R6"
+			(at 143.51 115.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "27R"
+			(at 143.51 131.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 143.51 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 143.51 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 143.51 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9a41dc07-7118-43be-8117-54d8b1e690ef")
+		)
+		(pin "2"
+			(uuid "8b5bd36f-2d11-4531-8f40-be2c5d798cca")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 281.94 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ecf9d31c-7c6d-5906-bfba-67965329d15d")
+		(property "Reference" "C43"
+			(at 281.94 107.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10uF"
+			(at 281.94 123.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 281.94 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 281.94 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e79f5208-ce20-43f1-9e3b-a23b3c36bb4b")
+		)
+		(pin "2"
+			(uuid "c69bf3a1-b04a-4350-8dda-e376f302a5a2")
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94/bb005e22-ae53-5859-bbc8-1e43a7c66d33"
+					(reference "C43")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

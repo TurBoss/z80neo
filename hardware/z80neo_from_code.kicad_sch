@@ -4,65 +4,379 @@
 	(generator_version "10.0")
 	(uuid "801eace1-af6c-4eb2-a1e3-aac333c5df94")
 	(paper "A3")
-	(lib_symbols
-	)
-	(sheet (at 40 40) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "3d6f6c8f-c8b8-5fa2-a57d-a2c72aaeb829")
-		(property "Sheetname" "Z80 & bus" (at 40 38.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_z80.kicad_sch" (at 40 66.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "2"))))
-	)
-	(sheet (at 105 40) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
+	(lib_symbols)
+	(sheet
+		(at 105 40)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "0b5a1a43-bb8c-5854-9e25-6adc1b161fde")
-		(property "Sheetname" "RP2350 core" (at 105 38.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_rp2350.kicad_sch" (at 105 66.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "3"))))
+		(property "Sheetname" "RP2350 core"
+			(at 105 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_rp2350.kicad_sch"
+			(at 105 66.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "3")
+				)
+			)
+		)
 	)
-	(sheet (at 170 40) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "bb005e22-ae53-5859-bbc8-1e43a7c66d33")
-		(property "Sheetname" "USB & power" (at 170 38.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_usb_power.kicad_sch" (at 170 66.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "4"))))
-	)
-	(sheet (at 235 40) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "9b7a8335-f73a-5db4-888f-57aa8cc60470")
-		(property "Sheetname" "OLED I2C" (at 235 38.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_oled.kicad_sch" (at 235 66.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "5"))))
-	)
-	(sheet (at 40 90) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "54fa5915-022c-5d0a-a019-78546c303720")
-		(property "Sheetname" "SD card" (at 40 88.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_sd.kicad_sch" (at 40 116.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "6"))))
-	)
-	(sheet (at 105 90) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "ccdd0c5b-28b8-53cf-9ab1-6e3509c11e6e")
-		(property "Sheetname" "UART0, UART1 & MIDI" (at 105 88.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_serial.kicad_sch" (at 105 116.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "7"))))
-	)
-	(sheet (at 170 90) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
-		(uuid "eb400212-d235-5c91-a210-94da2a9efb4a")
-		(property "Sheetname" "SPI0 bus" (at 170 88.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_spi0.kicad_sch" (at 170 116.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "8"))))
-	)
-	(sheet (at 235 90) (size 50.8 25.4) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))
+	(sheet
+		(at 235 90)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "2041ea30-9950-58ec-b7d8-7d018017e849")
-		(property "Sheetname" "Keypad" (at 235 88.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "z80neo_keypad.kicad_sch" (at 235 116.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "z80neo_from_code" (path "/801eace1-af6c-4eb2-a1e3-aac333c5df94" (page "9"))))
+		(property "Sheetname" "Keypad"
+			(at 235 88.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_keypad.kicad_sch"
+			(at 235 116.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 40)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3d6f6c8f-c8b8-5fa2-a57d-a2c72aaeb829")
+		(property "Sheetname" "Z80 & bus"
+			(at 40 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_z80.kicad_sch"
+			(at 40 66.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 90)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "54fa5915-022c-5d0a-a019-78546c303720")
+		(property "Sheetname" "SD card"
+			(at 40 88.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_sd.kicad_sch"
+			(at 40 116.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 235 40)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9b7a8335-f73a-5db4-888f-57aa8cc60470")
+		(property "Sheetname" "OLED I2C"
+			(at 235 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_oled.kicad_sch"
+			(at 235 66.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170 40)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bb005e22-ae53-5859-bbc8-1e43a7c66d33")
+		(property "Sheetname" "USB & power"
+			(at 170 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_usb_power.kicad_sch"
+			(at 170 66.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 105 90)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ccdd0c5b-28b8-53cf-9ab1-6e3509c11e6e")
+		(property "Sheetname" "UART0, UART1 & MIDI"
+			(at 105 88.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_serial.kicad_sch"
+			(at 105 116.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170 90)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "eb400212-d235-5c91-a210-94da2a9efb4a")
+		(property "Sheetname" "SPI0 bus"
+			(at 170 88.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "z80neo_spi0.kicad_sch"
+			(at 170 116.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "z80neo_from_code"
+				(path "/801eace1-af6c-4eb2-a1e3-aac333c5df94"
+					(page "8")
+				)
+			)
+		)
 	)
 	(sheet_instances
-		(path "/" (page "1"))
+		(path "/"
+			(page "1")
+		)
 	)
+	(embedded_fonts no)
 )
