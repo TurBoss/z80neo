@@ -95,6 +95,10 @@ Schematic and PCB sources live in `hardware/` (`z80neo_from_code.kicad_*`
 plus the per-subsystem sheets); manufacturing Gerbers are in
 `hardware/gerber/`. Datasheets and the console protocol spec are in `doc/`.
 
+The root `z80neo_schematic.pdf` (multi-page A3) and `z80neo_schematic.svg`
+(all sheets stacked into one SVG) are exported from the KiCad project with
+`python3 tools/export_schematic.py`.
+
 ## How it works
 
 - **Bus capture (PIO)** — two PIO0 state machines watch `MREQ` and `IORQ`. On
